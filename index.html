@@ -1,72 +1,67 @@
-<!doctype html><html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>QR Tetamu untuk pengantin</title>
-<style>:root{--bg:#fff7f5;--card:#fff;--ink:#2b2230;--mut:#7b7185;--pri:#c2185b;--pri2:#e91e63;--line:#f0dfe3;--ok:#16a34a}
-*{box-sizing:border-box}html,body{margin:0}body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-tap-highlight-color:transparent}
-.wrap{max-width:520px;margin:0 auto;padding:18px 16px 60px}
-h1{font-size:26px;margin:6px 0 4px;font-family:Georgia,serif}h2{font-size:20px;margin:0 0 10px}h3{font-size:16px;margin:16px 0 8px}
-p.sub{color:var(--mut);margin:0 0 16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 6px 18px rgba(194,24,91,.06)}
-label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
-input[type=text],input[type=email],input[type=password],input[type=date],textarea,select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font-size:16px;background:#fff;color:var(--ink);font-family:inherit}
-textarea{min-height:110px;resize:vertical}
-input:focus,textarea:focus,select:focus{outline:none;border-color:var(--pri2)}
-.btn{display:block;width:100%;padding:14px 16px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;font-size:16px;font-weight:700;cursor:pointer;margin-top:12px;text-align:center;text-decoration:none}
-.btn.alt{background:#fff;color:var(--pri);border:1.5px solid var(--pri)}.btn.sm{display:inline-block;width:auto;padding:8px 14px;font-size:14px;margin:0}
-.btn:disabled{opacity:.5}
-.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}
-.tog{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.tog:last-child{border:0}
-.tog input{width:22px;height:22px;accent-color:var(--pri2)}
-.msg{padding:10px 12px;border-radius:10px;margin:10px 0;font-size:14px}.msg.err{background:#fee2e2;color:#991b1b}.msg.ok{background:#dcfce7;color:#166534}
-.hide{display:none!important}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2b2230;color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;z-index:99;max-width:90%}
+<!doctype html><html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QR Tetamu · Album gambar &amp; ucapan kenduri anda</title>
+<meta name="description" content="Tetamu imbas QR, hantar gambar, ucapan dan suara. Tanpa aplikasi. Semua dalam satu album untuk pengantin.">
+<style>
+:root{--navy:#011953;--navy2:#0a2a7a;--ink:#0b1533;--mut:#5d6b8a;--gold:#f2c14e;--bg:#f3f6fc;--line:#dbe3f3}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.55}
+a{color:inherit}.c{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:20;background:rgba(1,25,83,.97);backdrop-filter:blur(8px)}nav .c{display:flex;align-items:center;gap:18px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:17px}.brand img{width:38px;height:38px;border-radius:50%}
+nav .lk{margin-left:auto;display:flex;gap:20px;align-items:center}nav .lk a{color:#cbd6f3;text-decoration:none;font-size:15px}nav .lk a:hover{color:#fff}
+.b{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:800;text-decoration:none;font-size:16px;border:2px solid transparent;cursor:pointer}
+.b.g{background:var(--gold);color:#1a1300}.b.o{border-color:rgba(255,255,255,.5);color:#fff}.b.n{background:var(--navy);color:#fff}.b.s{padding:9px 18px;font-size:14px}
+@media(max-width:720px){nav .lk a.hd{display:none}}
+.hero{background:radial-gradient(900px 500px at 80% 0,#16399b 0,transparent 60%),linear-gradient(160deg,var(--navy),#020d2c);color:#fff;padding:54px 0 70px}
+.hero .c{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}@media(max-width:820px){.hero .c{grid-template-columns:1fr;text-align:center}.hero .btns{justify-content:center}}
+.kick{display:inline-block;background:rgba(242,193,78,.15);color:var(--gold);border:1px solid rgba(242,193,78,.4);padding:5px 14px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.04em}
+h1{font-family:Georgia,serif;font-size:clamp(32px,5.4vw,52px);line-height:1.12;margin:16px 0 14px}
+.hero p{color:#cbd6f3;font-size:18px;margin:0 0 24px;max-width:520px}@media(max-width:820px){.hero p{margin-inline:auto}}
+.btns{display:flex;gap:12px;flex-wrap:wrap}.note{margin-top:14px;font-size:14px;color:#9fb0dc}
+.phone{width:270px;margin:0 auto;background:#0b1533;border-radius:38px;padding:10px;box-shadow:0 30px 60px rgba(0,0,0,.45);transform:rotate(3deg)}
+.scr{background:#f3f6fc;border-radius:30px;padding:22px 16px 18px;color:var(--ink);min-height:430px}.scr .k{text-align:center;font-size:10px;letter-spacing:.22em;color:var(--navy2);font-weight:800}.scr h4{font-family:Georgia,serif;font-size:22px;text-align:center;margin:4px 0 14px}
+.scr .in{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13px;color:#8b97b3;margin-bottom:10px}.scr .ac{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px;font-weight:700;font-size:14px;display:flex;gap:10px;align-items:center}.scr .ac span{font-size:22px}
+section{padding:64px 0}.alt{background:var(--bg)}h2{font-family:Georgia,serif;font-size:clamp(26px,4vw,36px);margin:0 0 8px;text-align:center}.lead{text-align:center;color:var(--mut);margin:0 auto 34px;max-width:560px}
+.trust{background:#fff;border-bottom:1px solid var(--line)}.trust .c{display:flex;justify-content:center;gap:10px 34px;flex-wrap:wrap;padding:16px 20px;font-weight:700;color:var(--navy);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}@media(max-width:820px){.steps{grid-template-columns:1fr 1fr}}@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.st{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}.st i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;font-style:normal;font-weight:800;margin-bottom:10px}.st b{display:block;margin-bottom:4px}.st span{color:var(--mut);font-size:14px}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:820px){.feat{grid-template-columns:1fr 1fr}}@media(max-width:480px){.feat{grid-template-columns:1fr}}
+.ft{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}.ft em{font-style:normal;font-size:30px}.ft b{display:block;margin:6px 0 4px}.ft span{color:var(--mut);font-size:14px}
+.cards{display:flex;gap:18px;overflow-x:auto;padding:8px 4px 18px;scroll-snap-type:x mandatory}.cards canvas{width:230px;height:auto;flex:none;border-radius:16px;box-shadow:0 12px 28px rgba(1,25,83,.18);scroll-snap-align:center;background:#fff}
+.price{max-width:420px;margin:0 auto;background:#fff;border:2px solid var(--navy);border-radius:24px;padding:28px;text-align:center;box-shadow:0 20px 44px rgba(1,25,83,.14)}
+.price .tag{display:inline-block;background:var(--gold);color:#1a1300;font-weight:800;font-size:12px;padding:4px 12px;border-radius:999px}.price .rm{font-size:56px;font-weight:900;color:var(--navy);margin:8px 0 0}.price .rm small{font-size:20px;font-weight:700}
+.price ul{list-style:none;padding:0;margin:18px 0;text-align:left}.price li{padding:7px 0 7px 28px;position:relative;border-bottom:1px solid var(--line)}.price li:before{content:'✓';position:absolute;left:0;color:#16a34a;font-weight:900}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:10px auto;max-width:720px}summary{font-weight:700;cursor:pointer}details p{color:var(--mut);margin:10px 0 0}
+.cta{background:linear-gradient(160deg,var(--navy),#020d2c);color:#fff;text-align:center}.cta h2{color:#fff}.cta .lead{color:#cbd6f3}
+footer{background:#020d2c;color:#9fb0dc;padding:34px 0;font-size:14px}footer .c{display:flex;gap:18px 30px;flex-wrap:wrap;align-items:center;justify-content:space-between}footer a{color:#cbd6f3;text-decoration:none;margin-right:16px}footer img{width:34px;height:34px;border-radius:50%;vertical-align:middle;margin-right:8px}
+</style></head><body>
+<nav><div class="c"><a class="brand" href="#"><img src="logo.png" alt="AIZENIX STUDIO">QR Tetamu</a><div class="lk"><a class="hd" href="#cara">Cara guna</a><a class="hd" href="#contoh">Contoh kad</a><a class="hd" href="#harga">Harga</a><a class="hd" href="#soalan">Soalan</a><a href="app.html">Log masuk</a><a class="b g s" href="app.html">Cipta album</a></div></div></nav>
 
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.top b{font-family:Georgia,serif;font-size:18px;color:var(--pri)}
-.link{background:none;border:0;color:var(--mut);font-size:14px;cursor:pointer;text-decoration:underline}
-.tabs{display:flex;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px;margin:14px 0}.tabs button{flex:1;padding:10px;border:0;border-radius:10px;background:none;font-weight:700;color:var(--mut);font-size:15px;cursor:pointer}.tabs button.on{background:var(--pri);color:#fff}
-.ev{display:flex;justify-content:space-between;align-items:center;gap:10px}.ev b{display:block}.ev span{color:var(--mut);font-size:13px}
-.sw{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0}.sw button{width:46px;height:46px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--line);cursor:pointer;padding:0}.sw button.on{box-shadow:0 0 0 3px var(--pri2)}
-canvas#qrc{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#fff;display:block}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.ph{position:relative}.ph img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block;cursor:pointer}
-.ph .bd{position:absolute;left:4px;top:4px;background:#f59e0b;color:#fff;font-size:11px;padding:2px 6px;border-radius:8px}
-.wish{border-bottom:1px solid var(--line);padding:12px 0}.wish:last-child{border:0}.wish b{display:block}.wish small{color:var(--mut)}.wish p{margin:6px 0;white-space:pre-wrap}
-.mini{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
-.stat{display:flex;gap:10px;margin:10px 0}.stat div{flex:1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}.stat b{display:block;font-size:22px;color:var(--pri)}.stat span{font-size:12px;color:var(--mut)}
-#lb{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:50;display:flex;align-items:center;justify-content:center}#lb img{max-width:96%;max-height:90%;border-radius:8px}
-</style></head><body><div class="wrap">
-<div id="vAuth" class="hide"><div style="text-align:center;padding:30px 0 6px"><div style="font-size:46px">📸</div><h1>QR Tetamu</h1><p class="sub">Kutip gambar dan ucapan tetamu kenduri anda dalam satu album. Tetamu cuma imbas QR.</p></div>
- <div class="card"><div class="tabs" style="margin-top:0"><button id="tLog" class="on">Log masuk</button><button id="tReg">Daftar</button></div>
- <label for="em" style="margin-top:0">E-mel</label><input id="em" type="email" autocomplete="email" placeholder="nama@email.com">
- <label for="pw">Kata laluan</label><input id="pw" type="password" autocomplete="current-password" placeholder="Minimum 6 huruf">
- <div id="aMsg"></div><button class="btn" id="aGo">Log masuk</button></div></div>
+<header class="hero"><div class="c"><div><span class="kick">UNTUK KENDURI KAHWIN</span><h1>Setiap kenangan tetamu, dalam satu album.</h1>
+<p>Tetamu imbas QR di meja, terus hantar gambar, ucapan dan suara. Tanpa pasang aplikasi, tanpa daftar akaun.</p>
+<div class="btns"><a class="b g" href="app.html">Cipta album</a><a class="b o" href="#harga">Lihat harga</a></div><div class="note">Bayar sekali · Hanya pengantin boleh lihat album</div></div>
+<div><div class="phone"><div class="scr"><div class="k">MAJLIS PERKAHWINAN</div><h4>Aiman &amp; Sofea</h4><div class="in">Nama anda</div><div class="ac"><span>📸</span>Hantar gambar</div><div class="ac"><span>💌</span>Tulis ucapan</div><div class="ac"><span>🎙️</span>Rakam suara</div></div></div></div></div></header>
+<div class="trust"><div class="c"><span>✓ Tanpa aplikasi</span><span>✓ Bayar guna FPX</span><span>✓ Dalam Bahasa Melayu</span><span>✓ Muat turun semua gambar</span></div></div>
 
-<div id="vHome" class="hide"><div class="top"><b>QR Tetamu</b><button class="link" id="out">Log keluar</button></div>
- <h1>Majlis anda</h1><p class="sub" id="hMail"></p><div id="list"></div><button class="btn" id="newEv">+ Majlis baru</button></div>
+<section id="cara"><div class="c"><h2>Cara ia berfungsi</h2><p class="lead">Empat langkah mudah, dari sediakan sampai simpan kenangan.</p>
+<div class="steps"><div class="st"><i>1</i><b>Cipta album</b><span>Daftar, isi nama majlis, dan pilih design kad QR anda.</span></div><div class="st"><i>2</i><b>Cetak QR</b><span>Muat turun kad QR dan letak di setiap meja atau pintu masuk.</span></div><div class="st"><i>3</i><b>Tetamu imbas</b><span>Buka terus di telefon. Taip nama, lepas tu hantar gambar, ucapan atau suara.</span></div><div class="st"><i>4</i><b>Simpan kenangan</b><span>Lihat album dan muat turun semua gambar dalam satu ZIP.</span></div></div></div></section>
 
-<div id="vEdit" class="hide"><button class="link" data-home>← Senarai majlis</button><h1 id="eT">Majlis baru</h1>
- <div class="card"><label for="eTitle" style="margin-top:0">Nama majlis</label><input id="eTitle" type="text" placeholder="Aiman &amp; Sofea" maxlength="50">
- <label for="eDate">Tarikh majlis</label><input id="eDate" type="date"></div>
- <div class="card"><h3 style="margin-top:0">Apa tetamu boleh buat</h3>
-  <div class="tog"><span>📸 Hantar gambar</span><input type="checkbox" id="aPh" checked></div>
-  <div class="tog"><span>💌 Tulis ucapan</span><input type="checkbox" id="aTx" checked></div>
-  <div class="tog"><span>🎙️ Rakam suara</span><input type="checkbox" id="aVo" checked></div>
-  <div class="tog"><span>✅ Saya lulus dulu setiap kiriman<br><small style="color:var(--mut)">Kiriman tetamu menunggu kelulusan anda</small></span><input type="checkbox" id="aAp"></div></div>
- <div class="card"><h3 style="margin-top:0">Design QR</h3><label style="margin-top:0">Warna tema</label><div class="sw" id="sw"></div>
-  <label for="dSub">Ayat di kad</label><input type="text" id="dSub" maxlength="60" value="Imbas untuk kongsi gambar &amp; ucapan">
-  <label for="dFoot">Ayat bawah (pilihan)</label><input type="text" id="dFoot" maxlength="60" placeholder="Terima kasih kerana hadir">
-  <label for="dShape">Bentuk</label><select id="dShape"><option value="round">Bulat &amp; lembut</option><option value="square">Segi tajam</option></select>
-  <label for="dDots">Gaya titik QR</label><select id="dDots"><option value="dots">Bulat</option><option value="sq">Petak</option></select>
-  <div id="custom" class="hide"><div class="row"><div><label>Latar</label><input type="color" id="cBg" value="#fff1f2" style="width:100%;height:44px"></div><div><label>QR</label><input type="color" id="cQr" value="#7a2442" style="width:100%;height:44px"></div><div><label>Aksen</label><input type="color" id="cAc" value="#e11d6a" style="width:100%;height:44px"></div></div></div></div>
- <div id="eMsg"></div><button class="btn" id="save">Simpan &amp; jana QR</button>
- <div id="after" class="hide"><div class="card"><h3 style="margin-top:0">Kad QR anda</h3><canvas id="qrc" width="900" height="1250"></canvas>
-  <button class="btn" id="dl">⬇️ Muat turun kad QR (gambar)</button><button class="btn alt" id="cp">🔗 Salin pautan tetamu</button><button class="btn alt" id="openG">Cuba sebagai tetamu</button><button class="btn alt" id="album">🖼️ Lihat album &amp; ucapan</button>
-  <p class="sub" style="font-size:13px;margin-top:12px">Cetak kad ini dan letak di setiap meja, atau paparkan di skrin.</p></div></div></div>
+<section class="alt"><div class="c"><h2>Lebih daripada sekadar gambar</h2><p class="lead">Semua yang pengantin perlukan untuk kutip kenangan tetamu.</p>
+<div class="feat"><div class="ft"><em>📸</em><b>Gambar tetamu</b><span>Ambil terus atau pilih dari galeri. Dikecilkan automatik supaya cepat dihantar.</span></div><div class="ft"><em>💌</em><b>Ucapan teks</b><span>Doa dan kata-kata, tersusun cantik untuk dibaca semula.</span></div><div class="ft"><em>🎙️</em><b>Ucapan suara</b><span>Suara tetamu sendiri, kenangan yang tak boleh ditulis.</span></div><div class="ft"><em>✅</em><b>Lulus dulu</b><span>Pilih sama ada kiriman perlu anda lulus sebelum masuk album.</span></div><div class="ft"><em>🎨</em><b>Design QR sendiri</b><span>Pilih warna, bingkai dan ayat kad ikut tema majlis anda.</span></div><div class="ft"><em>🔒</em><b>Peribadi</b><span>Hanya pengantin boleh lihat gambar dan ucapan.</span></div></div></div></section>
 
-<div id="vAlbum" class="hide"><button class="link" id="aBack">← Kembali</button><h1 id="alT">Album</h1>
- <div class="stat"><div><b id="nP">0</b><span>Gambar</span></div><div><b id="nW">0</b><span>Ucapan</span></div><div><b id="nV">0</b><span>Suara</span></div></div>
- <div class="tabs"><button id="tP" class="on">Gambar</button><button id="tW">Ucapan</button></div>
- <div id="pane"></div></div>
-<div id="lb" class="hide"></div>
-</div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<section id="contoh"><div class="c"><h2>Kad QR ikut tema anda</h2><p class="lead">Contoh bingkai yang boleh anda pilih dan cetak.</p><div class="cards" id="cards"></div></div></section>
+
+<section class="alt" id="harga"><div class="c"><h2>Harga</h2><p class="lead">Satu harga, tiada langganan.</p>
+<div class="price"><span class="tag">HARGA PELANCARAN</span><div class="rm"><small>RM</small>39</div><div style="color:var(--mut)">untuk satu majlis</div>
+<ul><li>500 gambar daripada tetamu</li><li>Ucapan teks dan suara</li><li>Album disimpan 3 bulan</li><li>Design kad QR sendiri</li><li>Muat turun semua gambar (ZIP)</li><li>Bayar guna FPX</li></ul><a class="b n" href="app.html" style="display:block">Cipta album</a></div></div></section>
+
+<section id="soalan"><div class="c"><h2>Soalan lazim</h2><p class="lead">&nbsp;</p>
+<details><summary>Tetamu perlu pasang aplikasi?</summary><p>Tak perlu. Tetamu cuma imbas QR guna kamera telefon, dan laman terus terbuka di pelayar.</p></details>
+<details><summary>Siapa boleh lihat gambar dan ucapan?</summary><p>Hanya pengantin yang log masuk. Tetamu tak boleh lihat kiriman orang lain.</p></details>
+<details><summary>Berapa lama album disimpan?</summary><p>Tiga bulan selepas album dibuka. Muat turun semua gambar dalam satu ZIP bila-bila masa sebelum itu.</p></details>
+<details><summary>Boleh rakam suara guna iPhone?</summary><p>Boleh. Pelayar akan minta kebenaran mikrofon. Kalau telefon tak menyokong, tetamu boleh guna perakam telefon sendiri.</p></details>
+<details><summary>Bagaimana nak bayar?</summary><p>Bayaran dalam talian guna FPX (perbankan internet Malaysia).</p></details></div></section>
+
+<section class="cta"><div class="c"><h2>Sedia simpan setiap kenangan?</h2><p class="lead">Cipta album anda sekarang. Ambil masa beberapa minit sahaja.</p><a class="b g" href="app.html">Cipta album</a></div></section>
+<footer><div class="c"><div><img src="logo.png" alt="">© 2026 AIZENIX STUDIO</div><div><a href="https://aizenixstudio.github.io/">AIZENIX STUDIO</a><a href="https://www.tiktok.com/@nikahmate">TikTok</a><a href="mailto:aizenixstudio@gmail.com">aizenixstudio@gmail.com</a></div></div></footer>
 <script>/* QR encoder (Kazuhiko Arase, MIT) */
 var QRLIB=(function(){var M={};var C={};function req(n){n=n.replace('./','');if(C[n])return C[n].exports;var m={exports:{}};C[n]=m;M[n](m,m.exports,req);return m.exports}
 M['QR8bitByte']=function(module,exports,require){
@@ -1325,21 +1320,7 @@ module.exports = QRCode;
 
 };
 return req('index')})();
-</script>
-<script>
-const SB_URL='https://bzpskcctivrqdryiqteg.supabase.co',SB_KEY='sb_publishable_JZY019y5LhhwUO2lvlxuxw_VB-c5eHC';
-const sb=supabase.createClient(SB_URL,SB_KEY);
-const $=id=>document.getElementById(id);let user=null,events=[],cur=null,preset='rose',regMode=false;
-const V=['vAuth','vHome','vEdit','vAlbum'];function show(v){V.forEach(x=>$(x).classList.toggle('hide',x!==v));scrollTo(0,0)}
-function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
-function msg(el,t,ok){el.innerHTML=t?'<div class="msg '+(ok?'ok':'err')+'"></div>':'';if(t)el.firstChild.textContent=t}
-const PRESETS={rose:{n:'Ros',bg:'#fff1f2',qr:'#7a2442',ac:'#e11d6a',tx:'#4a1530'},gold:{n:'Emas',bg:'#fffaf0',qr:'#5b4310',ac:'#c9992b',tx:'#4a3510'},green:{n:'Hijau',bg:'#f0fdf4',qr:'#14532d',ac:'#16a34a',tx:'#14532d'},blue:{n:'Biru',bg:'#eff6ff',qr:'#1e3a8a',ac:'#3b82f6',tx:'#1e3a8a'},night:{n:'Malam',bg:'#241b3a',qr:'#241b3a',ac:'#f2c14e',tx:'#ffffff'},custom:{n:'Pilih sendiri',bg:'#fff1f2',qr:'#7a2442',ac:'#e11d6a',tx:'#2b2230'}};
-function lum(h){const n=parseInt(h.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;return(.299*r+.587*g+.114*b)/255}
-function themeNow(){let p=Object.assign({},PRESETS[preset]);if(preset==='custom'){p.bg=$('cBg').value;p.qr=$('cQr').value;p.ac=$('cAc').value;p.tx=lum(p.bg)<.5?'#ffffff':'#2b2230'}
- return {preset,bg:p.bg,qr:p.qr,ac:p.ac,tx:p.tx,sub:$('dSub').value,foot:$('dFoot').value,shape:$('dShape').value,dots:$('dDots').value}}
-function buildSw(){const s=$('sw');s.innerHTML='';for(const k in PRESETS){const b=document.createElement('button');b.title=PRESETS[k].n;b.style.background=k==='custom'?'conic-gradient(#f43f5e,#f59e0b,#22c55e,#3b82f6,#a855f7,#f43f5e)':'linear-gradient(135deg,'+PRESETS[k].bg+' 50%,'+PRESETS[k].ac+' 50%)';if(k===preset)b.className='on';b.onclick=()=>{preset=k;buildSw();$('custom').classList.toggle('hide',k!=='custom');redraw()};s.appendChild(b)}}
-function guestUrl(slug){return new URL('tetamu.html?e='+encodeURIComponent(slug),location.href).href}
-function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+</script><script>function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 function wrap(c,t,maxW){const w=t.split(' '),L=[];let l='';for(const x of w){const n=l?l+' '+x:x;if(c.measureText(n).width>maxW&&l){L.push(l);l=x}else l=n}if(l)L.push(l);return L}
 function makeQR(url){for(let v=3;v<=14;v++){try{const q=new QRLIB(v,3);q.addData(url);q.make();return q}catch(e){}}throw new Error('QR')}
 function drawCard(cv,th,title,url){const c=cv.getContext('2d'),W=cv.width,H=cv.height;c.clearRect(0,0,W,H);
@@ -1355,74 +1336,7 @@ function drawCard(cv,th,title,url){const c=cv.getContext('2d'),W=cv.width,H=cv.h
  for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k)){const px=qx+k*cell,py=qy+r*cell;if(th.dots==='dots'){c.beginPath();c.arc(px+cell/2,py+cell/2,cell*.5,0,7);c.fill()}else c.fillRect(px,py,cell+.6,cell+.6)}
  c.fillStyle=th.tx;c.font='600 38px system-ui,sans-serif';c.fillText(th.sub||'',W/2,qy+qs+120);
  if(th.foot){c.fillStyle=th.ac;c.font='italic 34px Georgia,serif';c.fillText(th.foot,W/2,qy+qs+180)}}
-function redraw(){if(!cur)return;drawCard($('qrc'),themeNow(),$('eTitle').value.trim()||cur.title,guestUrl(cur.slug))}
-['eTitle','dSub','dFoot','dShape','dDots','cBg','cQr','cAc'].forEach(i=>$(i).addEventListener('input',redraw));
-function slugify(s){return (s||'majlis').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,30)||'majlis'}
-function rand4(){return Math.random().toString(36).slice(2,6)}
-// auth
-function setMode(r){regMode=r;$('tLog').classList.toggle('on',!r);$('tReg').classList.toggle('on',r);$('aGo').textContent=r?'Daftar akaun':'Log masuk';$('pw').autocomplete=r?'new-password':'current-password';msg($('aMsg'),'')}
-$('tLog').onclick=()=>setMode(false);$('tReg').onclick=()=>setMode(true);
-$('aGo').onclick=async()=>{const email=$('em').value.trim(),password=$('pw').value;if(!email||password.length<6)return msg($('aMsg'),'Isi e-mel dan kata laluan (minimum 6 huruf).');
- $('aGo').disabled=true;msg($('aMsg'),'');
- const r=regMode?await sb.auth.signUp({email,password}):await sb.auth.signInWithPassword({email,password});$('aGo').disabled=false;
- if(r.error){const m=r.error.message||'';msg($('aMsg'),/Invalid login/i.test(m)?'E-mel atau kata laluan salah.':/registered/i.test(m)?'E-mel ini sudah berdaftar. Sila log masuk.':m);return}
- if(regMode&&!r.data.session)msg($('aMsg'),'Akaun dibuat. Semak e-mel untuk pengesahan, kemudian log masuk.',true)};
-$('out').onclick=async()=>{await sb.auth.signOut()};
-sb.auth.onAuthStateChange((ev,s)=>{user=s?s.user:null;if(user){$('hMail').textContent=user.email;loadEvents()}else show('vAuth')});
-(async()=>{const {data}=await sb.auth.getSession();if(!data.session)show('vAuth')})();
-async function loadEvents(){const {data,error}=await sb.from('events').select('*').order('created_at',{ascending:false});if(error){toast('Gagal memuatkan majlis');return}events=data||[];
- const L=$('list');L.innerHTML='';if(!events.length)L.innerHTML='<div class="card" style="text-align:center;color:var(--mut)">Belum ada majlis. Tekan butang di bawah untuk bermula.</div>';
- for(const e of events){const d=document.createElement('div');d.className='card ev';const dt=e.event_date?new Date(e.event_date+'T00:00:00').toLocaleDateString('ms-MY',{day:'numeric',month:'short',year:'numeric'}):'Tarikh belum ditetapkan';
-  d.innerHTML='<div><b></b><span>'+dt+'</span></div><button class="btn sm">Buka</button>';d.querySelector('b').textContent=e.title;d.querySelector('button').onclick=()=>openEdit(e);L.appendChild(d)}
- if(!$('vEdit').classList.contains('hide')||!$('vAlbum').classList.contains('hide'))return;show('vHome')}
-document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>show('vHome'));
-$('newEv').onclick=()=>openEdit(null);
-function openEdit(e){cur=e;$('eT').textContent=e?e.title:'Majlis baru';$('eTitle').value=e?e.title:'';$('eDate').value=e&&e.event_date||'';
- $('aPh').checked=e?e.allow_photo:true;$('aTx').checked=e?e.allow_text:true;$('aVo').checked=e?e.allow_voice:true;$('aAp').checked=e?e.require_approval:false;
- const t=e&&e.theme||{};preset=t.preset&&PRESETS[t.preset]?t.preset:'rose';if(preset==='custom'){$('cBg').value=t.bg;$('cQr').value=t.qr;$('cAc').value=t.ac}
- $('dSub').value=t.sub!==undefined?t.sub:'Imbas untuk kongsi gambar & ucapan';$('dFoot').value=t.foot||'';$('dShape').value=t.shape||'round';$('dDots').value=t.dots||'dots';
- buildSw();$('custom').classList.toggle('hide',preset!=='custom');msg($('eMsg'),'');$('after').classList.toggle('hide',!e);show('vEdit');if(e)redraw()}
-$('save').onclick=async()=>{const title=$('eTitle').value.trim();if(!title)return msg($('eMsg'),'Isi nama majlis dulu.');
- const row={title,event_date:$('eDate').value||null,allow_photo:$('aPh').checked,allow_text:$('aTx').checked,allow_voice:$('aVo').checked,require_approval:$('aAp').checked,theme:themeNow()};
- if(!row.allow_photo&&!row.allow_text&&!row.allow_voice)return msg($('eMsg'),'Pilih sekurang-kurangnya satu perkara yang tetamu boleh buat.');
- $('save').disabled=true;let r;
- if(cur)r=await sb.from('events').update(row).eq('id',cur.id).select().single();else r=await sb.from('events').insert(Object.assign({slug:slugify(title)+'-'+rand4()},row)).select().single();
- $('save').disabled=false;if(r.error){msg($('eMsg'),'Gagal simpan: '+r.error.message);return}
- cur=r.data;$('eT').textContent=cur.title;msg($('eMsg'),'Disimpan ✔',true);$('after').classList.remove('hide');redraw();$('after').scrollIntoView({behavior:'smooth'})};
-$('dl').onclick=()=>{const a=document.createElement('a');a.download='QR-'+cur.slug+'.png';a.href=$('qrc').toDataURL('image/png');a.click()};
-$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(guestUrl(cur.slug));toast('Pautan disalin')}catch(e){prompt('Salin pautan ini:',guestUrl(cur.slug))}};
-$('openG').onclick=()=>window.open(guestUrl(cur.slug),'_blank');
-// album
-let items=[],urls={},tab='p';
-$('album').onclick=openAlbum;$('aBack').onclick=()=>show('vEdit');
-$('tP').onclick=()=>{tab='p';tabs();render()};$('tW').onclick=()=>{tab='w';tabs();render()};function tabs(){$('tP').classList.toggle('on',tab==='p');$('tW').classList.toggle('on',tab==='w')}
-async function openAlbum(){$('alT').textContent=cur.title;show('vAlbum');$('pane').innerHTML='<p class="sub">Memuatkan…</p>';
- const {data,error}=await sb.from('uploads').select('*').eq('event_id',cur.id).order('created_at',{ascending:false});if(error){$('pane').textContent='Gagal memuatkan.';return}
- items=data||[];const paths=items.filter(i=>i.file_path).map(i=>i.file_path);urls={};
- for(let i=0;i<paths.length;i+=100){const {data:s}=await sb.storage.from('guest-uploads').createSignedUrls(paths.slice(i,i+100),3600);(s||[]).forEach(x=>{if(x.signedUrl)urls[x.path]=x.signedUrl})}
- render()}
-function render(){const P=items.filter(i=>i.kind==='photo'),T=items.filter(i=>i.kind==='text'),Vc=items.filter(i=>i.kind==='voice');$('nP').textContent=P.length;$('nW').textContent=T.length;$('nV').textContent=Vc.length;
- const pane=$('pane');pane.innerHTML='';
- if(tab==='p'){if(!P.length){pane.innerHTML='<div class="card" style="text-align:center;color:var(--mut)">Belum ada gambar.</div>';return}
-  const b=document.createElement('button');b.className='btn alt';b.textContent='⬇️ Muat turun semua gambar (ZIP)';b.onclick=()=>zipAll(P,b);pane.appendChild(b);
-  const g=document.createElement('div');g.className='grid';g.style.marginTop='12px';pane.appendChild(g);
-  for(const p of P){const d=document.createElement('div');d.className='ph';const im=document.createElement('img');im.loading='lazy';im.src=urls[p.file_path]||'';im.onclick=()=>lightbox(p);d.appendChild(im);if(!p.approved){const bd=document.createElement('span');bd.className='bd';bd.textContent='Menunggu';d.appendChild(bd)}g.appendChild(d)}}
- else{const all=[...T,...Vc].sort((a,b)=>b.created_at.localeCompare(a.created_at));if(!all.length){pane.innerHTML='<div class="card" style="text-align:center;color:var(--mut)">Belum ada ucapan.</div>';return}
-  const card=document.createElement('div');card.className='card';pane.appendChild(card);
-  for(const w of all){const d=document.createElement('div');d.className='wish';const b=document.createElement('b');b.textContent=(w.kind==='voice'?'🎙️ ':'💌 ')+(w.guest_name||'Tetamu');d.appendChild(b);
-   const sm=document.createElement('small');sm.textContent=new Date(w.created_at).toLocaleString('ms-MY')+(w.approved?'':' · menunggu kelulusan');d.appendChild(sm);
-   if(w.kind==='text'){const p=document.createElement('p');p.textContent=w.message;d.appendChild(p)}else{const a=document.createElement('audio');a.controls=true;a.preload='none';a.src=urls[w.file_path]||'';a.style.cssText='width:100%;margin-top:6px';d.appendChild(a)}
-   d.appendChild(actions(w));card.appendChild(d)}}}
-function actions(w){const m=document.createElement('div');m.className='mini';
- if(!w.approved){const a=document.createElement('button');a.className='btn sm';a.textContent='Lulus';a.onclick=async()=>{const {error}=await sb.from('uploads').update({approved:true}).eq('id',w.id);if(error)return toast('Gagal');w.approved=true;render()};m.appendChild(a)}
- const d=document.createElement('button');d.className='btn sm alt';d.textContent='Padam';d.onclick=()=>delItem(w);m.appendChild(d);return m}
-async function delItem(w){if(!confirm('Padam kiriman ini?'))return;if(w.file_path)await sb.storage.from('guest-uploads').remove([w.file_path]);const {error}=await sb.from('uploads').delete().eq('id',w.id);if(error)return toast('Gagal padam');items=items.filter(i=>i.id!==w.id);$('lb').classList.add('hide');render()}
-function lightbox(p){const l=$('lb');l.innerHTML='';const im=document.createElement('img');im.src=urls[p.file_path];l.appendChild(im);
- const bar=document.createElement('div');bar.style.cssText='position:absolute;bottom:20px;display:flex;gap:10px';
- const dl=document.createElement('button');dl.className='btn sm';dl.textContent='Muat turun';dl.onclick=async e=>{e.stopPropagation();const b=await (await fetch(urls[p.file_path])).blob();const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=p.file_path.split('/').pop();a.click()};
- const dd=document.createElement('button');dd.className='btn sm alt';dd.textContent='Padam';dd.onclick=e=>{e.stopPropagation();delItem(p)};bar.append(dl,dd);l.appendChild(bar);l.classList.remove('hide');l.onclick=()=>l.classList.add('hide')}
-function loadJS(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
-async function zipAll(P,btn){const old=btn.textContent;btn.disabled=true;try{if(!window.JSZip)await loadJS('https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js');const z=new JSZip();let i=0;
- for(const p of P){btn.textContent='Menyediakan '+(++i)+' / '+P.length+'…';try{const b=await (await fetch(urls[p.file_path])).blob();z.file(String(i).padStart(3,'0')+'-'+(p.guest_name||'tetamu').replace(/[^\w\- ]/g,'')+'.'+p.file_path.split('.').pop(),b)}catch(e){}}
- btn.textContent='Menyusun ZIP…';const out=await z.generateAsync({type:'blob',compression:'STORE'});const a=document.createElement('a');a.href=URL.createObjectURL(out);a.download='album-'+cur.slug+'.zip';a.click()}catch(e){toast('Gagal sediakan ZIP')}btn.disabled=false;btn.textContent=old}
+
+const SAMPLES=[{bg:'#fff1f2',qr:'#7a2442',ac:'#e11d6a',tx:'#4a1530',shape:'round',dots:'dots',title:'Aiman & Sofea',sub:'Imbas untuk kongsi gambar & ucapan',foot:'Terima kasih kerana hadir'},{bg:'#fffaf0',qr:'#5b4310',ac:'#c9992b',tx:'#4a3510',shape:'square',dots:'sq',title:'Hakim & Aina',sub:'Imbas untuk kongsi gambar & ucapan',foot:''},{bg:'#f0fdf4',qr:'#14532d',ac:'#16a34a',tx:'#14532d',shape:'round',dots:'dots',title:'Danish & Nur',sub:'Imbas untuk kongsi gambar & ucapan',foot:'Jemputan ke majlis kami'},{bg:'#011953',qr:'#011953',ac:'#f2c14e',tx:'#ffffff',shape:'round',dots:'dots',title:'Irfan & Alya',sub:'Imbas untuk kongsi gambar & ucapan',foot:''}];
+const box=document.getElementById('cards');for(const s of SAMPLES){const cv=document.createElement('canvas');cv.width=900;cv.height=1250;box.appendChild(cv);try{drawCard(cv,s,s.title,'https://aizenixstudio.github.io/qr-tetamu/tetamu.html?e=contoh')}catch(e){}}
 </script></body></html>
