@@ -141,6 +141,46 @@ function gtMock(g,title){const d=document.createElement('div');d.className='gm';
  d.innerHTML='<div class="in"><div class="hh"><div class="mn"></div><span class="bd">MAJLIS PERKAHWINAN</span><h4></h4><div class="dt">14 OKTOBER 2026</div></div><div class="nm">NAMA &nbsp; Nama anda</div><div class="big"><i></i>Ambil gambar</div><div class="g2"><div><i></i>Photobooth</div><div><i></i>Galeri</div><div><i></i>Suara</div><div><i></i>Ucapan</div></div></div><div class="nv"><b></b><b class="f"></b><b></b></div>';
  d.querySelector('h4').textContent=title||'Aiman & Sofea';d.querySelector('.mn').textContent=gtInit(title||'Aiman & Sofea');gtFont(g);return d}
 (function(){if(document.getElementById('gt-css'))return;const s=document.createElement('style');s.id='gt-css';s.textContent=GT_CSS;document.head.appendChild(s)})();
+/* ===== kesan bergerak ===== */
+const GTX={studio:['spark','none'],ros:['petal','floral'],krim:['dust','floral'],zamrud:['star','band'],songket:['star','band'],malam:['spark','none'],langit:['cloud','none'],sage:['leaf','floral'],lavender:['heart','floral'],terracotta:['sun','none'],mono:['dust','none'],peach:['petal','floral']};
+const FXI={
+ petal:'<svg viewBox="0 0 24 24"><path d="M12 1C5 7 4 16 12 23c8-7 7-16 0-22z" fill="currentColor"/><path d="M12 4v16" stroke="#fff" stroke-opacity=".35" fill="none"/></svg>',
+ star:'<svg viewBox="0 0 24 24"><path d="M12 0l2.8 9.2L24 12l-9.2 2.8L12 24l-2.8-9.2L0 12l9.2-2.8z" fill="currentColor"/></svg>',
+ spark:'<svg viewBox="0 0 24 24"><path d="M12 1l2.2 8.8L23 12l-8.8 2.2L12 23l-2.2-8.8L1 12l8.8-2.2z" fill="currentColor"/></svg>',
+ leaf:'<svg viewBox="0 0 24 24"><path d="M3 21C3 10 10 3 22 3c0 11-7 18-19 18z" fill="currentColor"/><path d="M3 21L14 10" stroke="#fff" stroke-opacity=".4" fill="none"/></svg>',
+ heart:'<svg viewBox="0 0 24 24"><path d="M12 22s-9-5.8-9-12a5 5 0 019-3 5 5 0 019 3c0 6.200-9 12-9 12z" fill="currentColor"/></svg>',
+ cloud:'<svg viewBox="0 0 48 24"><path d="M12 22a8 8 0 010-16 10 10 0 0119-2 7 7 0 015 18z" fill="currentColor"/></svg>',
+ dust:'<svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="currentColor"/></svg>',
+ sun:'<svg viewBox="0 0 100 100"><g stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M50 4v16M50 80v16M4 50h16M80 50h16M17 17l11 11M72 72l11 11M83 17L72 28M28 72L17 83"/></g><circle cx="50" cy="50" r="16" fill="currentColor"/></svg>'};
+const FLORAL='<svg viewBox="0 0 160 160"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 8C40 14 70 40 84 80c6 16 8 40 8 70"/><path d="M2 8C30 30 44 60 40 96"/></g><g fill="currentColor"><circle cx="60" cy="34" r="9" opacity=".9"/><circle cx="60" cy="34" r="3.500" fill="#fff" opacity=".7"/><circle cx="86" cy="86" r="8" opacity=".8"/><circle cx="86" cy="86" r="3" fill="#fff" opacity=".7"/><circle cx="40" cy="96" r="6" opacity=".7"/><path d="M30 22c-8-10-20-10-26-4 8 8 18 10 26 4zM96 118c10-6 22-4 26 4-10 6-20 4-26-4zM50 60c-10-6-22-2-24 6 10 6 20 2 24-6z" opacity=".75"/></g></svg>';
+(function(){const s=document.createElement('style');s.id='fx-css';s.textContent=`
+#fx{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+#fx .fi{position:absolute;color:var(--ac);width:var(--s,14px);height:var(--s,14px);left:var(--x,50%);top:0;opacity:0;will-change:transform,opacity}
+#fx .fi svg{width:100%;height:100%;display:block}
+#fx .fall{animation:fxfall var(--d,12s) linear var(--dl,0s) infinite}
+#fx .rise{top:auto;bottom:-30px;animation:fxrise var(--d,12s) ease-in var(--dl,0s) infinite}
+#fx .tw{top:var(--y,50%);animation:fxtw var(--d,4s) ease-in-out var(--dl,0s) infinite}
+#fx .cl{width:calc(var(--s,60px)*2);height:var(--s,60px);top:var(--y,10%);left:-30%;opacity:.5;color:#fff;animation:fxcl var(--d,60s) linear var(--dl,0s) infinite}
+#fx .sunr{width:240px;height:240px;top:-90px;left:auto;right:-90px;opacity:.28;animation:fxspin 50s linear infinite}
+@keyframes fxfall{0%{transform:translate(0,-6vh) rotate(0);opacity:0}8%{opacity:.85}50%{transform:translate(28px,55vh) rotate(160deg)}100%{transform:translate(-18px,108vh) rotate(340deg);opacity:.2}}
+@keyframes fxrise{0%{transform:translateY(0) scale(.6);opacity:0}12%{opacity:.7}100%{transform:translateY(-112vh) translateX(26px) scale(1.1);opacity:0}}
+@keyframes fxtw{0%,100%{transform:scale(.2) rotate(0);opacity:0}50%{transform:scale(1) rotate(45deg);opacity:.95}}
+@keyframes fxcl{from{transform:translateX(0)}to{transform:translateX(190vw)}}
+@keyframes fxspin{to{transform:rotate(360deg)}}
+.orn{position:fixed;z-index:3;pointer-events:none;color:var(--ac);width:150px;height:150px;opacity:.55;transform-origin:0 0}
+.orn.l{left:0;top:0;animation:ornsw 6s ease-in-out infinite}.orn.r{right:0;top:0;transform:scaleX(-1);transform-origin:100% 0;animation:ornsw2 6.5s ease-in-out infinite}
+@keyframes ornsw{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}@keyframes ornsw2{0%,100%{transform:scaleX(-1) rotate(-2.5deg)}50%{transform:scaleX(-1) rotate(2.5deg)}}
+.band{position:fixed;left:0;right:0;top:0;height:14px;z-index:30;pointer-events:none;background:var(--pat);background-color:var(--ac);background-size:22px 22px;overflow:hidden}.band:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.7) 50%,transparent 70%);transform:translateX(-100%);animation:bandsh 4.5s ease-in-out infinite}
+@keyframes bandsh{to{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){#fx,.orn,.band:after{display:none}}`;document.head.appendChild(s)})();
+function gtFx(g){let h=document.getElementById('fx');if(!h){h=document.createElement('div');h.id='fx';document.body.appendChild(h)}h.innerHTML='';document.querySelectorAll('.orn,.band').forEach(e=>e.remove());
+ const [k,c]=GTX[g.id]||['spark','none'];const R=(a,b)=>a+Math.random()*(b-a);
+ if(k==='sun'){const d=document.createElement('div');d.className='fi sunr';d.innerHTML=FXI.sun;h.appendChild(d)}
+ else if(k==='cloud'){for(let i=0;i<4;i++){const d=document.createElement('div');d.className='fi cl';d.style.cssText='--s:'+R(34,60)+'px;--y:'+R(4,60)+'%;--d:'+R(50,90)+'s;--dl:-'+R(0,60)+'s';d.innerHTML=FXI.cloud;h.appendChild(d)}}
+ else{const n=k==='star'||k==='spark'?16:13;for(let i=0;i<n;i++){const d=document.createElement('div');const tw=k==='star'||k==='spark';d.className='fi '+(tw?'tw':k==='heart'||k==='dust'?'rise':'fall');
+  d.style.cssText='--x:'+R(2,96)+'%;--y:'+R(4,94)+'%;--s:'+(tw?R(8,20):k==='dust'?R(4,8):R(12,22))+'px;--d:'+(tw?R(2.5,5.5):R(9,18))+'s;--dl:-'+R(0,14)+'s';d.innerHTML=FXI[k];h.appendChild(d)}}
+ if(c==='floral'){for(const s of ['l','r']){const o=document.createElement('div');o.className='orn '+s;o.innerHTML=FLORAL;document.body.appendChild(o)}}
+ if(c==='band'){const b=document.createElement('div');b.className='band';document.body.appendChild(b)}}
 </script><script>/* QR encoder (Kazuhiko Arase, MIT) */
 var QRLIB=(function(){var M={};var C={};function req(n){n=n.replace('./','');if(C[n])return C[n].exports;var m={exports:{}};C[n]=m;M[n](m,m.exports,req);return m.exports}
 M['QR8bitByte']=function(module,exports,require){
