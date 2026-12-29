@@ -1375,40 +1375,44 @@ function gtFx(g){let h=document.getElementById('fx');if(!h){h=document.createEle
  if(c==='floral'){for(const s of ['l','r']){const o=document.createElement('div');o.className='orn '+s;o.innerHTML=FLORAL;document.body.appendChild(o)}}
  if(c==='band'){const b=document.createElement('div');b.className='band';document.body.appendChild(b)}}
 </script><script>/* Pakej QR Tetamu */
-const ADDON={photo:{n:100,price:10,label:'Tambah 100 gambar'},video:{n:20,price:10,label:'Tambah 20 video'}};
+const ADDON={photo:{n:200,price:10,label:'Tambah 200 gambar'},video:{n:20,price:10,label:'Tambah 20 video'}};
 const PLAN_ORDER=['free','seri','mahligai','permata'];
 const PLANS={
- free:{n:'Percuma',price:0,photos:20,videos:0,themes:['studio','ros','langit'],frames:['klasik','jalur','minimal'],voice:false,wall:false,zip:false,pdf:false,brand:true,tag:'Cuba dulu',
+ free:{n:'Percuma',price:0,photos:20,videos:0,themes:['studio','ros','langit'],frames:['klasik','jalur','minimal'],voice:false,wall:false,zip:false,pdf:false,brand:true,open:7,tag:'Cuba dulu',
   f:['20 gambar tetamu','Ucapan teks','3 tema halaman','3 bingkai kad QR','Muat turun kad (gambar)']},
- seri:{n:'Seri',price:29,photos:150,videos:0,themes:['studio','ros','krim','langit','sage','mono'],frames:['klasik','jalur','minimal','polaroid','bintang','bunga'],voice:true,wall:false,zip:true,pdf:false,brand:true,tag:'Majlis kecil',
-  f:['150 gambar tetamu','Ucapan teks dan suara','6 tema halaman','6 bingkai kad QR','Muat turun semua (ZIP)']},
- mahligai:{n:'Mahligai',price:49,photos:500,videos:30,themes:'all',frames:'all',voice:true,wall:true,zip:true,pdf:true,brand:true,tag:'Majlis sederhana',
-  f:['500 gambar dan 30 video','Semua 12 tema dan 9 bingkai','Papan hidup (skrin dewan)','Cetak kad meja dan poster (PDF)','Semua dalam Seri']},
- permata:{n:'Permata',price:79,photos:1500,videos:100,themes:'all',frames:'all',voice:true,wall:true,zip:true,pdf:true,brand:false,tag:'Majlis besar',
-  f:['1,500 gambar dan 100 video','Tanpa jenama QR Tetamu','Sokongan keutamaan','Semua dalam Mahligai']}
+ seri:{n:'Seri',price:29,photos:500,videos:0,themes:['studio','ros','krim','langit','sage','mono'],frames:['klasik','jalur','minimal','polaroid','bintang','bunga'],voice:true,wall:false,zip:true,pdf:false,brand:true,open:14,tag:'Majlis kecil',
+  f:['500 gambar tetamu','Ucapan teks dan suara','6 tema halaman','6 bingkai kad QR','Muat turun semua (ZIP)']},
+ mahligai:{n:'Mahligai',price:49,photos:2000,videos:50,themes:'all',frames:'all',voice:true,wall:true,zip:true,pdf:true,brand:true,open:30,tag:'Majlis sederhana',
+  f:['2,000 gambar dan 50 video','Semua 12 tema dan 9 bingkai','Papan hidup (skrin dewan)','Cetak kad meja dan poster (PDF)','Semua dalam Seri']},
+ permata:{n:'Permata',price:79,photos:5000,videos:150,themes:'all',frames:'all',voice:true,wall:true,zip:true,pdf:true,brand:false,open:60,tag:'Majlis besar',
+  f:['5,000 gambar dan 150 video','Tanpa jenama QR Tetamu','Sokongan keutamaan','Semua dalam Mahligai']}
 };
 function planKey(e){const k=e&&e.plan;return PLANS[k]?k:(k==='paid'?'mahligai':'free')}
 function planOf(e){return PLANS[planKey(e)]}
 function planAllows(p,kind,id){const v=p[kind];if(typeof v==='boolean')return v;return v==='all'||(Array.isArray(v)&&v.indexOf(id)>=0)}
 function planNeed(kind,id){return PLAN_ORDER.find(k=>planAllows(PLANS[k],kind,id))}
 const PLAN_ROWS=[
- ['Gambar daripada tetamu',['20','150','500','1,500']],
- ['Video daripada tetamu (maksimum 30 saat)',[false,false,'30','100']],
+ ['Gambar dalam album',['20','500','2,000','5,000']],
+ ['Video daripada tetamu (maksimum 30 saat)',[false,false,'50','150']],
+ ['Album dibuka selepas majlis',['7 hari','14 hari','1 bulan','2 bulan']],
+ ['Papan hidup di skrin besar',[false,false,true,true]],
  ['Ucapan teks',[true,true,true,true]],
  ['Ucapan suara',[false,true,true,true]],
  ['Photobooth dan bingkai kamera',[true,true,true,true]],
  ['Tema halaman tetamu',['3','6','12','12']],
- ['Bingkai kad QR',['3','6','9','9']],
- ['Muat turun kad QR (gambar)',[true,true,true,true]],
- ['Muat turun semua gambar (ZIP)',[false,true,true,true]],
- ['Papan hidup untuk skrin dewan',[false,false,true,true]],
- ['Cetak kad meja dan poster (PDF A4, A2)',[false,false,true,true]],
+ ['Templat kad QR (bingkai)',['3','6','9','9']],
+ ['Cetak kad meja dan poster (PDF)',[false,false,true,true]],
+ ['Muat turun seluruh album (ZIP)',[false,true,true,true]],
  ['Tambah gambar atau video bila-bila masa',[false,true,true,true]],
+ ['Majlis kedua dan seterusnya (nikah, sanding, tandang)',[false,'RM19','RM35','RM59']],
  ['Tanpa jenama QR Tetamu',[false,false,false,true]],
  ['Sokongan keutamaan',[false,false,false,true]]
 ];
 
 const xlim=(e,k)=>{const p=planOf(e);return k==='v'?p.videos+((e&&e.extra_videos)||0):p.photos+((e&&e.extra_photos)||0)};
+
+function openUntil(e){if(!e||!e.event_date)return null;const d=new Date(e.event_date+'T23:59:59');d.setDate(d.getDate()+planOf(e).open);return d}
+function isClosed(e){const d=openUntil(e);return !!d&&Date.now()>d.getTime()}
 </script><script>function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 function wrap(c,t,maxW){const w=t.split(' '),L=[];let l='';for(const x of w){const n=l?l+' '+x:x;if(c.measureText(n).width>maxW&&l){L.push(l);l=x}else l=n}if(l)L.push(l);return L}
 function makeQR(url,lvl){for(let v=3;v<=14;v++){try{const q=new QRLIB(v,lvl===undefined?3:lvl);q.addData(url);q.make();return q}catch(e){}}throw new Error('QR')}

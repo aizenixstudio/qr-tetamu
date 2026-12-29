@@ -244,40 +244,44 @@ function gtFx(g){let h=document.getElementById('fx');if(!h){h=document.createEle
  if(c==='band'){const b=document.createElement('div');b.className='band';document.body.appendChild(b)}}
 
 /* Pakej QR Tetamu */
-const ADDON={photo:{n:100,price:10,label:'Tambah 100 gambar'},video:{n:20,price:10,label:'Tambah 20 video'}};
+const ADDON={photo:{n:200,price:10,label:'Tambah 200 gambar'},video:{n:20,price:10,label:'Tambah 20 video'}};
 const PLAN_ORDER=['free','seri','mahligai','permata'];
 const PLANS={
- free:{n:'Percuma',price:0,photos:20,videos:0,themes:['studio','ros','langit'],frames:['klasik','jalur','minimal'],voice:false,wall:false,zip:false,pdf:false,brand:true,tag:'Cuba dulu',
+ free:{n:'Percuma',price:0,photos:20,videos:0,themes:['studio','ros','langit'],frames:['klasik','jalur','minimal'],voice:false,wall:false,zip:false,pdf:false,brand:true,open:7,tag:'Cuba dulu',
   f:['20 gambar tetamu','Ucapan teks','3 tema halaman','3 bingkai kad QR','Muat turun kad (gambar)']},
- seri:{n:'Seri',price:29,photos:150,videos:0,themes:['studio','ros','krim','langit','sage','mono'],frames:['klasik','jalur','minimal','polaroid','bintang','bunga'],voice:true,wall:false,zip:true,pdf:false,brand:true,tag:'Majlis kecil',
-  f:['150 gambar tetamu','Ucapan teks dan suara','6 tema halaman','6 bingkai kad QR','Muat turun semua (ZIP)']},
- mahligai:{n:'Mahligai',price:49,photos:500,videos:30,themes:'all',frames:'all',voice:true,wall:true,zip:true,pdf:true,brand:true,tag:'Majlis sederhana',
-  f:['500 gambar dan 30 video','Semua 12 tema dan 9 bingkai','Papan hidup (skrin dewan)','Cetak kad meja dan poster (PDF)','Semua dalam Seri']},
- permata:{n:'Permata',price:79,photos:1500,videos:100,themes:'all',frames:'all',voice:true,wall:true,zip:true,pdf:true,brand:false,tag:'Majlis besar',
-  f:['1,500 gambar dan 100 video','Tanpa jenama QR Tetamu','Sokongan keutamaan','Semua dalam Mahligai']}
+ seri:{n:'Seri',price:29,photos:500,videos:0,themes:['studio','ros','krim','langit','sage','mono'],frames:['klasik','jalur','minimal','polaroid','bintang','bunga'],voice:true,wall:false,zip:true,pdf:false,brand:true,open:14,tag:'Majlis kecil',
+  f:['500 gambar tetamu','Ucapan teks dan suara','6 tema halaman','6 bingkai kad QR','Muat turun semua (ZIP)']},
+ mahligai:{n:'Mahligai',price:49,photos:2000,videos:50,themes:'all',frames:'all',voice:true,wall:true,zip:true,pdf:true,brand:true,open:30,tag:'Majlis sederhana',
+  f:['2,000 gambar dan 50 video','Semua 12 tema dan 9 bingkai','Papan hidup (skrin dewan)','Cetak kad meja dan poster (PDF)','Semua dalam Seri']},
+ permata:{n:'Permata',price:79,photos:5000,videos:150,themes:'all',frames:'all',voice:true,wall:true,zip:true,pdf:true,brand:false,open:60,tag:'Majlis besar',
+  f:['5,000 gambar dan 150 video','Tanpa jenama QR Tetamu','Sokongan keutamaan','Semua dalam Mahligai']}
 };
 function planKey(e){const k=e&&e.plan;return PLANS[k]?k:(k==='paid'?'mahligai':'free')}
 function planOf(e){return PLANS[planKey(e)]}
 function planAllows(p,kind,id){const v=p[kind];if(typeof v==='boolean')return v;return v==='all'||(Array.isArray(v)&&v.indexOf(id)>=0)}
 function planNeed(kind,id){return PLAN_ORDER.find(k=>planAllows(PLANS[k],kind,id))}
 const PLAN_ROWS=[
- ['Gambar daripada tetamu',['20','150','500','1,500']],
- ['Video daripada tetamu (maksimum 30 saat)',[false,false,'30','100']],
+ ['Gambar dalam album',['20','500','2,000','5,000']],
+ ['Video daripada tetamu (maksimum 30 saat)',[false,false,'50','150']],
+ ['Album dibuka selepas majlis',['7 hari','14 hari','1 bulan','2 bulan']],
+ ['Papan hidup di skrin besar',[false,false,true,true]],
  ['Ucapan teks',[true,true,true,true]],
  ['Ucapan suara',[false,true,true,true]],
  ['Photobooth dan bingkai kamera',[true,true,true,true]],
  ['Tema halaman tetamu',['3','6','12','12']],
- ['Bingkai kad QR',['3','6','9','9']],
- ['Muat turun kad QR (gambar)',[true,true,true,true]],
- ['Muat turun semua gambar (ZIP)',[false,true,true,true]],
- ['Papan hidup untuk skrin dewan',[false,false,true,true]],
- ['Cetak kad meja dan poster (PDF A4, A2)',[false,false,true,true]],
+ ['Templat kad QR (bingkai)',['3','6','9','9']],
+ ['Cetak kad meja dan poster (PDF)',[false,false,true,true]],
+ ['Muat turun seluruh album (ZIP)',[false,true,true,true]],
  ['Tambah gambar atau video bila-bila masa',[false,true,true,true]],
+ ['Majlis kedua dan seterusnya (nikah, sanding, tandang)',[false,'RM19','RM35','RM59']],
  ['Tanpa jenama QR Tetamu',[false,false,false,true]],
  ['Sokongan keutamaan',[false,false,false,true]]
 ];
 
 const xlim=(e,k)=>{const p=planOf(e);return k==='v'?p.videos+((e&&e.extra_videos)||0):p.photos+((e&&e.extra_photos)||0)};
+
+function openUntil(e){if(!e||!e.event_date)return null;const d=new Date(e.event_date+'T23:59:59');d.setDate(d.getDate()+planOf(e).open);return d}
+function isClosed(e){const d=openUntil(e);return !!d&&Date.now()>d.getTime()}
 
 function lum(h){const n=parseInt(h.slice(1),16);return(.299*(n>>16&255)+.587*(n>>8&255)+.114*(n&255))/255}
 function applyTheme(t){const g=t&&t.gt?gtGet(t.gt):null;if(g){const dark=gtLum(g.bg)<.45;TH={bg:g.bg,tx:g.ink,ac:g.ac,qr:dark?g.ac:g.prim};gtApplyTo(document.documentElement,g);gtFont(g);gtFx(g);$('home').dataset.h=g.hero;document.querySelector('meta[name=theme-color]').content=g.bg;return}
@@ -346,7 +350,7 @@ async function init(){
  const _q=new URLSearchParams(location.search);let data,error;
  if(_q.get('demo')){data={id:'demo',slug:'demo',title:_q.get('t')||'Aiman & Sofea',event_date:'2026-10-14',allow_photo:true,allow_text:true,allow_voice:true,plan:'permata',require_approval:true,theme:{gt:_q.get('gt')||'studio',bg:'#fff',qr:'#011953',ac:'#f2c14e',tx:'#0b1533',frame:'klasik'}};const dm=document.createElement('div');dm.className='demo';dm.textContent='MOD CONTOH - tiada apa disimpan';document.body.appendChild(dm)}
  else{const r=await sb.from('events').select('*').eq('slug',slug).maybeSingle();data=r.data;error=r.error}
- if(error||!data)return show('bad');EV=data;document.title=EV.title;applyTheme(EV.theme);
+ if(error||!data)return show('bad');EV=data;if(EV.id!=='demo'&&isClosed(EV)){$('bad').innerHTML='<h2 style="font-family:Georgia,serif;font-weight:400;font-style:italic">'+EV.title.replace(/</g,'&lt;')+'</h2>Album ini telah ditutup.<br>Terima kasih kerana berkongsi kenangan!';return show('bad')}document.title=EV.title;applyTheme(EV.theme);
  $('ttl').textContent=EV.title;$('mn').textContent=gtInit(EV.title);setupCover();if(EV.event_date)$('dt').textContent=new Date(EV.event_date+'T00:00:00').toLocaleDateString('ms-MY',{day:'numeric',month:'long',year:'numeric'}).toUpperCase();
  const ph=EV.allow_photo;['bCam','bStrip','bPick'].forEach(i=>$(i).classList.toggle('hide',!ph));$('bText').classList.toggle('hide',!EV.allow_text);$('bVid').classList.toggle('hide',!(EV.allow_photo&&xlim(EV,'v')>0));$('bVoice').classList.toggle('hide',!(EV.allow_voice&&planOf(EV).voice));
  if(!ph){const f=[...document.querySelectorAll('.grid2 .act:not(.hide)')][0];if(f)f.classList.add('big')}
@@ -369,14 +373,14 @@ $('fVid').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
  const dur=await new Promise(res=>{const v=document.createElement('video');v.preload='metadata';v.onloadedmetadata=()=>{URL.revokeObjectURL(v.src);res(v.duration)};v.onerror=()=>res(0);v.src=URL.createObjectURL(f)});if(dur>32)return toast('Video terlalu panjang. Maksimum 30 saat.');
  const ext=(f.name.split('.').pop()||'mp4').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,4)||'mp4';$('vvup').classList.remove('hide');
  try{await putFile(f,ext,'video');addMine('video');$('vvup').classList.add('hide');showDone('home')}catch(x){console.error(x);$('vvup').classList.add('hide');toast(failMsg(x)||'Gagal hantar video. Cuba lagi.')}};
-function failMsg(e){const m=(e&&e.message)||'';return /album_penuh/.test(m)?'Album ini sudah penuh. Beritahu pengantin supaya naik taraf.':/video_penuh/.test(m)?'Had video album ini sudah penuh. Beritahu pengantin.':null}
+function failMsg(e){const m=(e&&e.message)||'';return /album_penuh/.test(m)?'Album ini sudah penuh. Beritahu pengantin supaya naik taraf.':/video_penuh/.test(m)?'Had video album ini sudah penuh. Beritahu pengantin.':/album_tutup/.test(m)?'Album ini sudah ditutup. Terima kasih!':null}
 async function putFile(blob,ext,kind,msg){if(EV.id==='demo'){await new Promise(r=>setTimeout(r,700));return}
  if(kind==='photo'||kind==='video'){try{const {data}=await sb.rpc('album_status',{eid:EV.id});if(data){if(kind==='photo'&&data.photos>=data.limit)throw new Error('album_penuh');if(kind==='video'&&data.videos>=data.vlimit)throw new Error('video_penuh')}}catch(x){if(failMsg(x))throw x}}const path=EV.id+'/'+crypto.randomUUID()+'.'+ext;
  await retry(async()=>{const {error}=await sb.storage.from('guest-uploads').upload(path,blob,{contentType:blob.type||undefined,upsert:false});if(error)throw error});
  await retry(async()=>{const {error}=await sb.from('uploads').insert({event_id:EV.id,kind,guest_name:name(),message:msg||null,file_path:path,approved:!EV.require_approval});if(error)throw error})}
 function addMine(kind,thumb){mineList.unshift({kind,thumb});}
 function renderMine(){const m=$('mine');m.innerHTML='';$('mineSub').textContent=mineList.length?mineList.length+' kiriman dihantar dari telefon ini.':'Belum ada kiriman lagi.';for(const x of mineList){if(x.thumb){const i=document.createElement('img');i.src=x.thumb;m.appendChild(i)}else{const d=document.createElement('div');d.innerHTML='<svg class="ic" style="width:30px;height:30px"><use href="#i-'+(x.kind==='voice'?'mic':'letter')+'"/></svg>';m.appendChild(d)}}}
-function shrink(file,max=1920,q=.82){return new Promise(res=>{const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{let w=img.naturalWidth,h=img.naturalHeight,s=Math.min(1,max/Math.max(w,h));w=Math.round(w*s);h=Math.round(h*s);const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);c.toBlob(b=>{URL.revokeObjectURL(u);res(b||file)},'image/jpeg',q)};img.onerror=()=>{URL.revokeObjectURL(u);res(file)};img.src=u})}
+function shrink(file,max=1600,q=.78){return new Promise(res=>{const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{let w=img.naturalWidth,h=img.naturalHeight,s=Math.min(1,max/Math.max(w,h));w=Math.round(w*s);h=Math.round(h*s);const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);c.toBlob(b=>{URL.revokeObjectURL(u);res(b||file)},'image/jpeg',q)};img.onerror=()=>{URL.revokeObjectURL(u);res(file)};img.src=u})}
 function thumbOf(blob){return URL.createObjectURL(blob)}
 // ---- confetti & done
 function confetti(){const c=$('conf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const cols=[TH.ac,TH.qr,'#fff','#f2c14e','#f07ba5'],P=[];for(let i=0;i<120;i++)P.push({x:innerWidth/2,y:innerHeight*.55,vx:(Math.random()-.5)*16,vy:-Math.random()*17-4,s:5+Math.random()*7,c:cols[i%cols.length],r:Math.random()*6,vr:(Math.random()-.5)*.4});

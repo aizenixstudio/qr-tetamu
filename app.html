@@ -1521,40 +1521,44 @@ function gtFx(g){let h=document.getElementById('fx');if(!h){h=document.createEle
  if(c==='band'){const b=document.createElement('div');b.className='band';document.body.appendChild(b)}}
 
 /* Pakej QR Tetamu */
-const ADDON={photo:{n:100,price:10,label:'Tambah 100 gambar'},video:{n:20,price:10,label:'Tambah 20 video'}};
+const ADDON={photo:{n:200,price:10,label:'Tambah 200 gambar'},video:{n:20,price:10,label:'Tambah 20 video'}};
 const PLAN_ORDER=['free','seri','mahligai','permata'];
 const PLANS={
- free:{n:'Percuma',price:0,photos:20,videos:0,themes:['studio','ros','langit'],frames:['klasik','jalur','minimal'],voice:false,wall:false,zip:false,pdf:false,brand:true,tag:'Cuba dulu',
+ free:{n:'Percuma',price:0,photos:20,videos:0,themes:['studio','ros','langit'],frames:['klasik','jalur','minimal'],voice:false,wall:false,zip:false,pdf:false,brand:true,open:7,tag:'Cuba dulu',
   f:['20 gambar tetamu','Ucapan teks','3 tema halaman','3 bingkai kad QR','Muat turun kad (gambar)']},
- seri:{n:'Seri',price:29,photos:150,videos:0,themes:['studio','ros','krim','langit','sage','mono'],frames:['klasik','jalur','minimal','polaroid','bintang','bunga'],voice:true,wall:false,zip:true,pdf:false,brand:true,tag:'Majlis kecil',
-  f:['150 gambar tetamu','Ucapan teks dan suara','6 tema halaman','6 bingkai kad QR','Muat turun semua (ZIP)']},
- mahligai:{n:'Mahligai',price:49,photos:500,videos:30,themes:'all',frames:'all',voice:true,wall:true,zip:true,pdf:true,brand:true,tag:'Majlis sederhana',
-  f:['500 gambar dan 30 video','Semua 12 tema dan 9 bingkai','Papan hidup (skrin dewan)','Cetak kad meja dan poster (PDF)','Semua dalam Seri']},
- permata:{n:'Permata',price:79,photos:1500,videos:100,themes:'all',frames:'all',voice:true,wall:true,zip:true,pdf:true,brand:false,tag:'Majlis besar',
-  f:['1,500 gambar dan 100 video','Tanpa jenama QR Tetamu','Sokongan keutamaan','Semua dalam Mahligai']}
+ seri:{n:'Seri',price:29,photos:500,videos:0,themes:['studio','ros','krim','langit','sage','mono'],frames:['klasik','jalur','minimal','polaroid','bintang','bunga'],voice:true,wall:false,zip:true,pdf:false,brand:true,open:14,tag:'Majlis kecil',
+  f:['500 gambar tetamu','Ucapan teks dan suara','6 tema halaman','6 bingkai kad QR','Muat turun semua (ZIP)']},
+ mahligai:{n:'Mahligai',price:49,photos:2000,videos:50,themes:'all',frames:'all',voice:true,wall:true,zip:true,pdf:true,brand:true,open:30,tag:'Majlis sederhana',
+  f:['2,000 gambar dan 50 video','Semua 12 tema dan 9 bingkai','Papan hidup (skrin dewan)','Cetak kad meja dan poster (PDF)','Semua dalam Seri']},
+ permata:{n:'Permata',price:79,photos:5000,videos:150,themes:'all',frames:'all',voice:true,wall:true,zip:true,pdf:true,brand:false,open:60,tag:'Majlis besar',
+  f:['5,000 gambar dan 150 video','Tanpa jenama QR Tetamu','Sokongan keutamaan','Semua dalam Mahligai']}
 };
 function planKey(e){const k=e&&e.plan;return PLANS[k]?k:(k==='paid'?'mahligai':'free')}
 function planOf(e){return PLANS[planKey(e)]}
 function planAllows(p,kind,id){const v=p[kind];if(typeof v==='boolean')return v;return v==='all'||(Array.isArray(v)&&v.indexOf(id)>=0)}
 function planNeed(kind,id){return PLAN_ORDER.find(k=>planAllows(PLANS[k],kind,id))}
 const PLAN_ROWS=[
- ['Gambar daripada tetamu',['20','150','500','1,500']],
- ['Video daripada tetamu (maksimum 30 saat)',[false,false,'30','100']],
+ ['Gambar dalam album',['20','500','2,000','5,000']],
+ ['Video daripada tetamu (maksimum 30 saat)',[false,false,'50','150']],
+ ['Album dibuka selepas majlis',['7 hari','14 hari','1 bulan','2 bulan']],
+ ['Papan hidup di skrin besar',[false,false,true,true]],
  ['Ucapan teks',[true,true,true,true]],
  ['Ucapan suara',[false,true,true,true]],
  ['Photobooth dan bingkai kamera',[true,true,true,true]],
  ['Tema halaman tetamu',['3','6','12','12']],
- ['Bingkai kad QR',['3','6','9','9']],
- ['Muat turun kad QR (gambar)',[true,true,true,true]],
- ['Muat turun semua gambar (ZIP)',[false,true,true,true]],
- ['Papan hidup untuk skrin dewan',[false,false,true,true]],
- ['Cetak kad meja dan poster (PDF A4, A2)',[false,false,true,true]],
+ ['Templat kad QR (bingkai)',['3','6','9','9']],
+ ['Cetak kad meja dan poster (PDF)',[false,false,true,true]],
+ ['Muat turun seluruh album (ZIP)',[false,true,true,true]],
  ['Tambah gambar atau video bila-bila masa',[false,true,true,true]],
+ ['Majlis kedua dan seterusnya (nikah, sanding, tandang)',[false,'RM19','RM35','RM59']],
  ['Tanpa jenama QR Tetamu',[false,false,false,true]],
  ['Sokongan keutamaan',[false,false,false,true]]
 ];
 
 const xlim=(e,k)=>{const p=planOf(e);return k==='v'?p.videos+((e&&e.extra_videos)||0):p.photos+((e&&e.extra_photos)||0)};
+
+function openUntil(e){if(!e||!e.event_date)return null;const d=new Date(e.event_date+'T23:59:59');d.setDate(d.getDate()+planOf(e).open);return d}
+function isClosed(e){const d=openUntil(e);return !!d&&Date.now()>d.getTime()}
 
 const PRESETS={rose:{n:'Ros',bg:'#fff1f2',qr:'#7a2442',ac:'#e11d6a',tx:'#4a1530'},gold:{n:'Emas',bg:'#fffaf0',qr:'#5b4310',ac:'#c9992b',tx:'#4a3510'},green:{n:'Hijau',bg:'#f0fdf4',qr:'#14532d',ac:'#16a34a',tx:'#14532d'},blue:{n:'Biru',bg:'#eff6ff',qr:'#1e3a8a',ac:'#3b82f6',tx:'#1e3a8a'},night:{n:'Malam',bg:'#241b3a',qr:'#241b3a',ac:'#f2c14e',tx:'#ffffff'},black:{n:'Hitam emas',bg:'#14100a',qr:'#14100a',ac:'#d4a73a',tx:'#ffffff'},custom:{n:'Pilih sendiri',bg:'#fff1f2',qr:'#7a2442',ac:'#e11d6a',tx:'#2b2230'}};
 function themeNow(){let p=Object.assign({},PRESETS[preset]);if(preset==='custom'){p.bg=$('cBg').value;p.qr=$('cQr').value;p.ac=$('cAc').value;p.tx=lumC(p.bg)<.5?'#ffffff':'#2b2230'}
@@ -1584,12 +1588,12 @@ const PAY_READY=false;
 const curPlan=()=>planOf(cur);
 function planHTML(e){if(!e)return '';const s=stats[e.id]||{q:0,v:0},p=planOf(e),k=planKey(e),L=xlim(e,'p'),VL=xlim(e,'v'),n=Math.min(s.q||0,L),nv=Math.min(s.v||0,VL),top=k==='permata',paid=k!=='free';
  const bar=(a,b,l)=>'<div class="bar"><i style="width:'+(b?Math.round(a/b*100):0)+'%"></i></div><div class="r"><small>'+a+' / '+b+' '+l+'</small>'+(a>=b?'<small style="color:#ffd27a;font-weight:800">PENUH</small>':'')+'</div>';
- return '<div class="plan'+(paid?' pro':'')+'"><div class="r"><b>Pakej '+p.n+'</b><span class="tagp">'+(paid?'AKTIF':'ASAS')+'</span></div>'+bar(n,L,'gambar tetamu')+(VL?bar(nv,VL,'video'):'')+(top?'':'<button class="btn" data-up="1">Naik taraf pakej</button>')+(paid?'<button class="btn" data-ad="1" style="background:rgba(255,255,255,.16);color:#fff">Tambah gambar atau video</button>':'')+'</div>'}
+ return '<div class="plan'+(paid?' pro':'')+'"><div class="r"><b>Pakej '+p.n+'</b><span class="tagp">'+(paid?'AKTIF':'ASAS')+'</span></div>'+bar(n,L,'gambar tetamu')+(VL?bar(nv,VL,'video'):'')+(openUntil(e)?'<div class="r"><small>Album dibuka sehingga '+openUntil(e).toLocaleDateString('ms-MY',{day:'numeric',month:'short',year:'numeric'})+'</small></div>':'')+(top?'':'<button class="btn" data-up="1">Naik taraf pakej</button>')+(paid?'<button class="btn" data-ad="1" style="background:rgba(255,255,255,.16);color:#fff">Tambah gambar atau video</button>':'')+'</div>'}
 function addon(){const o=document.createElement('div');o.id='up';o.onclick=e=>{if(e.target===o)o.remove()};const q={photo:0,video:0};
  o.innerHTML='<div><h3>Tambah kapasiti</h3><p class="sub" style="margin:0 0 10px">Perlukan lebih ruang? Tambah bila-bila masa tanpa tukar pakej.</p><div id="adL"></div><button class="btn" id="upGo"></button><button class="btn alt" id="upX">Tutup</button></div>';document.body.appendChild(o);
  const draw=()=>{$('adL').innerHTML=['photo','video'].map(k=>{const d=ADDON[k];return '<div class="po" style="cursor:default"><div class="r"><b>'+d.label+'</b><span class="pp">RM'+d.price+'</span></div><div class="r" style="margin-top:8px;align-items:center"><small>'+(k==='photo'?'Untuk gambar tetamu':'Video maksimum 30 saat')+'</small><span class="qty"><button data-k="'+k+'" data-d="-1">-</button><b>'+q[k]+'</b><button data-k="'+k+'" data-d="1">+</button></span></div></div>'}).join('');
   const tot=q.photo*ADDON.photo.price+q.video*ADDON.video.price;$('upGo').textContent=tot?'Minta aktifkan (RM'+tot+')':'Pilih jumlah dulu';$('upGo').disabled=!tot;$('adL').querySelectorAll('.qty button').forEach(b=>b.onclick=()=>{q[b.dataset.k]=Math.max(0,Math.min(20,q[b.dataset.k]+Number(b.dataset.d)));draw()})};draw();
- $('upX').onclick=()=>o.remove();$('upGo').onclick=()=>{const l=[];if(q.photo)l.push(q.photo+' x Tambah 100 gambar');if(q.video)l.push(q.video+' x Tambah 20 video');location.href='mailto:aizenixstudio@gmail.com?subject='+encodeURIComponent('Tambah kapasiti: '+cur.slug)+'&body='+encodeURIComponent('Majlis "'+cur.title+'" ('+cur.slug+'). Saya nak tambah: '+l.join(', ')+'.')}}
+ $('upX').onclick=()=>o.remove();$('upGo').onclick=()=>{const l=[];if(q.photo)l.push(q.photo+' x Tambah 200 gambar');if(q.video)l.push(q.video+' x Tambah 20 video');location.href='mailto:aizenixstudio@gmail.com?subject='+encodeURIComponent('Tambah kapasiti: '+cur.slug)+'&body='+encodeURIComponent('Majlis "'+cur.title+'" ('+cur.slug+'). Saya nak tambah: '+l.join(', ')+'.')}}
 function showPlan(){$('planBox').innerHTML=planHTML(cur);const b=$('planBox2');if(b)b.innerHTML=planHTML(cur);document.querySelectorAll('[data-up]').forEach(x=>x.onclick=()=>upgrade());document.querySelectorAll('[data-ad]').forEach(x=>x.onclick=addon)}
 function upgrade(need){const cp=planKey(cur),opts=PLAN_ORDER.filter(k=>PLAN_ORDER.indexOf(k)>PLAN_ORDER.indexOf(cp));let sel=(need&&opts.includes(need))?need:(opts.includes('mahligai')?'mahligai':opts[0]);if(!opts.length)return;
  const o=document.createElement('div');o.id='up';o.onclick=e=>{if(e.target===o)o.remove()};
