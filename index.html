@@ -75,6 +75,7 @@ footer{background:#020d2c;color:#9fb0dc;padding:34px 0;font-size:14px}footer .c{
 <section class="alt"><div class="c"><h2>Lebih daripada sekadar gambar</h2><p class="lead">Semua yang pengantin perlukan untuk kutip kenangan tetamu.</p>
 <div class="feat"><div class="ft"><span class="tile "><svg class="ic "><use href="#i-camera"/></svg></span><b>Gambar tetamu</b><span>Ambil terus atau pilih dari galeri. Dikecilkan automatik supaya cepat dihantar.</span></div><div class="ft"><span class="tile "><svg class="ic "><use href="#i-letter"/></svg></span><b>Ucapan teks</b><span>Doa dan kata-kata, tersusun cantik untuk dibaca semula.</span></div><div class="ft"><span class="tile "><svg class="ic "><use href="#i-mic"/></svg></span><b>Ucapan suara</b><span>Suara tetamu sendiri, kenangan yang tak boleh ditulis.</span></div><div class="ft"><span class="tile "><svg class="ic "><use href="#i-shield"/></svg></span><b>Lulus dulu</b><span>Pilih sama ada kiriman perlu anda lulus sebelum masuk album.</span></div><div class="ft"><span class="tile "><svg class="ic "><use href="#i-palette"/></svg></span><b>Design QR sendiri</b><span>Pilih warna, bingkai dan ayat kad ikut tema majlis anda.</span></div><div class="ft"><span class="tile "><svg class="ic "><use href="#i-lock"/></svg></span><b>Peribadi</b><span>Hanya pengantin boleh lihat gambar dan ucapan.</span></div></div></div></section>
 
+<section id="tema" class="alt"><div class="c"><h2 class="rv">Galeri tema untuk setiap pasangan</h2><p class="lead rv">12 tema halaman tetamu. Tukar bila-bila masa. Tekan mana-mana tema untuk cuba.</p><div id="gtrow" style="display:flex;gap:18px;overflow-x:auto;padding:14px 6px 22px;scroll-snap-type:x mandatory"></div></div></section>
 <section id="contoh"><div class="c"><h2>Kad QR ikut tema anda</h2><p class="lead">9 bingkai, banyak warna dan gaya titik QR. Muat turun sebagai gambar atau PDF A4.</p><div class="cards" id="cards"></div></div></section>
 
 <section><div class="c"><h2 class="rv">Dirakam oleh tetamu, bukan jurugambar</h2><p class="lead rv">Sudut yang jurugambar tak sempat tangkap, semua ada dalam album anda.</p>
@@ -96,7 +97,51 @@ footer{background:#020d2c;color:#9fb0dc;padding:34px 0;font-size:14px}footer .c{
 
 <section class="cta"><div class="c"><h2>Sedia simpan setiap kenangan?</h2><p class="lead">Cipta album anda sekarang. Ambil masa beberapa minit sahaja.</p><a class="b g" href="app.html">Cipta album</a></div></section>
 <footer><div class="c"><div><img src="logo.png" alt="">© 2026 AIZENIX STUDIO</div><div><a href="https://aizenixstudio.github.io/">AIZENIX STUDIO</a><a href="https://www.tiktok.com/@nikahmate">TikTok</a><a href="mailto:aizenixstudio@gmail.com">aizenixstudio@gmail.com</a></div></div></footer>
-<div class="bar"><a class="b g" href="app.html">Cipta album</a></div><script>/* QR encoder (Kazuhiko Arase, MIT) */
+<div class="bar"><a class="b g" href="app.html">Cipta album</a></div><script>/* Galeri tema halaman tetamu */
+const GT=[
+{id:'studio',n:'Navy Emas',d:'Bersih dan moden',bg:'#f3f6fc',ink:'#0b1533',ac:'#f2c14e',prim:'#011953',fh:"'Cormorant Garamond',Georgia,serif",gf:'Cormorant+Garamond:ital,wght@500;600',hero:'center',r:24,pat:'none'},
+{id:'ros',n:'Ros Lembut',d:'Romantik, penuh kelembutan',bg:'#fff1f2',ink:'#4a1530',ac:'#e11d6a',prim:'#9f1d4f',fh:"'Great Vibes',cursive",gf:'Great+Vibes',hero:'ring',r:28,pat:'dots'},
+{id:'krim',n:'Krim Klasik',d:'Hangat, elegan dan abadi',bg:'#f3ebdf',ink:'#3d2b22',ac:'#b08968',prim:'#6f4e3d',fh:"'Playfair Display',Georgia,serif",gf:'Playfair+Display:ital,wght@1,500',hero:'arch',r:22,pat:'none'},
+{id:'zamrud',n:'Zamrud Diraja',d:'Hijau pekat dan emas',bg:'#0d2b22',ink:'#f6efdc',ac:'#e0b954',prim:'#e0b954',fh:"'Cinzel',Georgia,serif",gf:'Cinzel:wght@500;600',hero:'arch',r:20,pat:'diamond'},
+{id:'songket',n:'Songket Maroon',d:'Corak tradisi Melayu',bg:'#4a0f1d',ink:'#fbeedd',ac:'#e8b84a',prim:'#e8b84a',fh:"'Playfair Display',Georgia,serif",gf:'Playfair+Display:ital,wght@1,600',hero:'band',r:18,pat:'diamond'},
+{id:'malam',n:'Malam Emas',d:'Hitam mewah, kilauan emas',bg:'#14100a',ink:'#fff7e6',ac:'#d4a73a',prim:'#d4a73a',fh:"'Cormorant Garamond',Georgia,serif",gf:'Cormorant+Garamond:ital,wght@500;600',hero:'center',r:26,pat:'dots'},
+{id:'langit',n:'Biru Langit',d:'Ceria, ringan dan segar',bg:'#eaf3ff',ink:'#12305c',ac:'#4f9cf5',prim:'#1e5fc4',fh:"'Poppins',system-ui,sans-serif",gf:'Poppins:wght@600',hero:'band',r:30,pat:'none'},
+{id:'sage',n:'Sage Botanikal',d:'Hijau lembut, nuansa alam',bg:'#eef2e6',ink:'#2f3d2a',ac:'#8aa17a',prim:'#4d6b44',fh:"'Lora',Georgia,serif",gf:'Lora:ital,wght@1,500',hero:'arch',r:24,pat:'leaf'},
+{id:'lavender',n:'Lavender',d:'Ungu muda yang menenangkan',bg:'#f2edfb',ink:'#35244f',ac:'#a78bda',prim:'#6d4bb5',fh:"'Great Vibes',cursive",gf:'Great+Vibes',hero:'ring',r:28,pat:'dots'},
+{id:'terracotta',n:'Terracotta',d:'Warna bumi, rustik dan mesra',bg:'#f7e9de',ink:'#4a2a1c',ac:'#d9825b',prim:'#a64b2a',fh:"'DM Serif Display',Georgia,serif",gf:'DM+Serif+Display',hero:'band',r:20,pat:'lines'},
+{id:'mono',n:'Mono Minimal',d:'Hitam putih, ringkas',bg:'#ffffff',ink:'#111111',ac:'#111111',prim:'#111111',fh:"'Playfair Display',Georgia,serif",gf:'Playfair+Display:wght@500',hero:'center',r:10,pat:'none'},
+{id:'peach',n:'Peach Senja',d:'Merah jambu dan jingga lembut',bg:'#fff0e6',ink:'#5a2a22',ac:'#f08a6a',prim:'#c4553a',fh:"'Playfair Display',Georgia,serif",gf:'Playfair+Display:ital,wght@1,500',hero:'ring',r:30,pat:'dots'}
+];
+function gtLum(h){const n=parseInt(h.slice(1),16);return(.299*(n>>16&255)+.587*(n>>8&255)+.114*(n&255))/255}
+function gtPat(k,c){c=encodeURIComponent(c);const u=s=>'url("data:image/svg+xml,'+encodeURIComponent(s).replace(/%3D/g,'=')+'")';
+ if(k==='dots')return u('<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26"><circle cx="3" cy="3" r="1.6" fill="'+decodeURIComponent(c)+'" opacity=".35"/></svg>');
+ if(k==='diamond')return u('<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44"><path d="M22 4l14 18-14 18L8 22z M22 14l6 8-6 8-6-8z" fill="none" stroke="'+decodeURIComponent(c)+'" stroke-width="1.2" opacity=".28"/></svg>');
+ if(k==='leaf')return u('<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60"><path d="M10 40C10 24 22 14 38 14 38 30 26 42 10 40z M10 40L28 22" fill="none" stroke="'+decodeURIComponent(c)+'" stroke-width="1.2" opacity=".32"/></svg>');
+ if(k==='lines')return u('<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><path d="M0 20L20 0" stroke="'+decodeURIComponent(c)+'" stroke-width="1" opacity=".2"/></svg>');
+ return 'none'}
+function gtGet(id){return GT.find(g=>g.id===id)||null}
+/* pulangkan pembolehubah CSS untuk tema */
+function gtVars(g){const dark=gtLum(g.bg)<.45;return{'--bg':g.bg,'--ink':g.ink,'--ac':g.ac,'--prim':dark?g.ac:g.prim,'--onp':dark?'#1a1300':(gtLum(g.prim)>.7?'#111':'#fff'),'--card':dark?'rgba(255,255,255,.07)':'#fff','--line':dark?'rgba(255,255,255,.16)':'color-mix(in srgb,'+g.ink+' 14%,transparent)','--mut':dark?'rgba(255,255,255,.66)':'color-mix(in srgb,'+g.ink+' 62%,transparent)','--fh':g.fh,'--r':g.r+'px','--pat':gtPat(g.pat,g.ac)}}
+function gtApplyTo(el,g){const v=gtVars(g);for(const k in v)el.style.setProperty(k,v[k])}
+function gtFont(g){if(!g.gf||document.getElementById('gf-'+g.id))return;const l=document.createElement('link');l.id='gf-'+g.id;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+g.gf+'&display=swap';document.head.appendChild(l)}
+function gtInit(t){const p=(t||'').split(/&|\bdan\b/i).map(s=>s.trim()).filter(Boolean);return p.length>=2?p[0][0].toUpperCase()+' & '+p[1][0].toUpperCase():((t||'?').trim()[0]||'?').toUpperCase()}
+/* mock telefon kecil untuk pratonton */
+const GT_CSS=`.gm{--r:24px;width:220px;aspect-ratio:9/17;border-radius:28px;background:var(--bg);color:var(--ink);position:relative;overflow:hidden;box-shadow:0 14px 34px rgba(1,25,83,.22);border:4px solid #0b1533;font-family:Inter,system-ui,sans-serif;text-align:center}
+.gm:before{content:"";position:absolute;inset:0;background-image:var(--pat);pointer-events:none}
+.gm .in{position:relative;padding:18px 12px 0}.gm .bd{display:inline-block;font-size:6.5px;letter-spacing:.12em;font-weight:700;padding:3px 8px;border-radius:99px;border:1px solid var(--ac);color:var(--ink)}
+.gm h4{font-family:var(--fh);font-weight:400;font-size:25px;line-height:1.05;margin:8px 0 3px;font-style:normal}.gm .dt{font-size:6.5px;letter-spacing:.22em;font-weight:700;color:var(--mut)}
+.gm .mn{white-space:nowrap;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--ac);margin:0 auto 4px;display:none;place-items:center;font-family:var(--fh);font-size:11px}
+.gm .hh{padding:4px 0}.gm[data-h=arch] .hh{border:1.5px solid var(--ac);border-radius:999px 999px 14px 14px;padding:16px 8px 10px;margin-top:2px}.gm[data-h=arch] .mn,.gm[data-h=ring] .mn{display:grid}
+.gm[data-h=band] .in{padding-top:0}.gm[data-h=band] .hh{background:var(--prim);color:var(--onp);margin:0 -12px;padding:20px 10px 16px;border-radius:0 0 22px 22px}.gm[data-h=band] .bd,.gm[data-h=band] .dt{color:var(--onp);border-color:currentColor;opacity:.85}
+.gm .nm{margin:10px 0 6px;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:7px;color:var(--mut);padding:7px 10px;text-align:left}
+.gm .big{background:var(--prim);color:var(--onp);border-radius:calc(var(--r)*.5);padding:9px;font-weight:700;font-size:8px;text-align:left;display:flex;gap:6px;align-items:center}.gm .big i{width:16px;height:16px;border-radius:5px;background:rgba(255,255,255,.22);display:block}
+.gm .g2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.gm .g2 div{background:var(--card);border:1px solid var(--line);border-radius:calc(var(--r)*.5);padding:9px 4px;font-size:7px;font-weight:700}.gm .g2 i{display:block;width:16px;height:16px;border-radius:5px;background:var(--prim);margin:0 auto 4px}
+.gm .nv{position:absolute;left:10px;right:10px;bottom:9px;height:24px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:space-around}.gm .nv b{width:12px;height:12px;border-radius:4px;background:var(--mut);opacity:.5}.gm .nv b.f{width:22px;height:22px;border-radius:50%;background:var(--ac);opacity:1;margin-top:-10px;border:3px solid var(--bg)}`;
+function gtMock(g,title){const d=document.createElement('div');d.className='gm';d.dataset.h=g.hero;gtApplyTo(d,g);
+ d.innerHTML='<div class="in"><div class="hh"><div class="mn"></div><span class="bd">MAJLIS PERKAHWINAN</span><h4></h4><div class="dt">14 OKTOBER 2026</div></div><div class="nm">NAMA &nbsp; Nama anda</div><div class="big"><i></i>Ambil gambar</div><div class="g2"><div><i></i>Photobooth</div><div><i></i>Galeri</div><div><i></i>Suara</div><div><i></i>Ucapan</div></div></div><div class="nv"><b></b><b class="f"></b><b></b></div>';
+ d.querySelector('h4').textContent=title||'Aiman & Sofea';d.querySelector('.mn').textContent=gtInit(title||'Aiman & Sofea');gtFont(g);return d}
+(function(){if(document.getElementById('gt-css'))return;const s=document.createElement('style');s.id='gt-css';s.textContent=GT_CSS;document.head.appendChild(s)})();
+</script><script>/* QR encoder (Kazuhiko Arase, MIT) */
 var QRLIB=(function(){var M={};var C={};function req(n){n=n.replace('./','');if(C[n])return C[n].exports;var m={exports:{}};C[n]=m;M[n](m,m.exports,req);return m.exports}
 M['QR8bitByte']=function(module,exports,require){
 var QRMode = require('./QRMode');
@@ -1421,4 +1466,6 @@ setInterval(()=>{const im=document.createElement('img');im.src=PHS[(k+3)%6];k++;
 const W=['Semoga bahagia hingga ke Jannah','Tahniah! Doakan yang terbaik','Moga jadi keluarga sakinah','Selamat pengantin baru 🤍','Barakallahu lakuma'],wb=document.getElementById('wb');let wi=0;
 setInterval(()=>{wb.classList.add('out');setTimeout(()=>{wi=(wi+1)%W.length;wb.textContent=W[wi];wb.style.top=(150+Math.random()*190)+'px';wb.style.left=(Math.random()<.5?6:140)+'px';wb.classList.remove('out')},500)},3400);
 document.getElementById('mq').innerHTML=(W.map(x=>'<span>'+x+'</span>').join('')).repeat(6);
+
+(function(){const r=document.getElementById('gtrow');GT.forEach(g=>{const a=document.createElement('a');a.href='tetamu.html?demo=1&gt='+g.id;a.target='_blank';a.style.cssText='flex:none;text-decoration:none;color:inherit;text-align:center;scroll-snap-align:center;transition:transform .2s';a.onmouseenter=()=>a.style.transform='translateY(-6px)';a.onmouseleave=()=>a.style.transform='';a.appendChild(gtMock(g,'Aiman & Sofea'));const b=document.createElement('b');b.style.cssText='display:block;margin-top:10px';b.textContent=g.n;const d=document.createElement('small');d.style.color='#5d6b8a';d.textContent=g.d;a.appendChild(b);a.appendChild(d);r.appendChild(a)})})();
 </script></body></html>
