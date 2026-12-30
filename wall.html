@@ -1472,7 +1472,7 @@ function makePDF(jpegBytes,iw,ih){const W=595.28,H=841.89,mg=28,sc=Math.min((W-2
 </script>
 <script>
 const SB_URL='https://bzpskcctivrqdryiqteg.supabase.co',SB_KEY='sb_publishable_JZY019y5LhhwUO2lvlxuxw_VB-c5eHC';
-const sb=supabase.createClient(SB_URL,SB_KEY);const $=id=>document.getElementById(id);
+const sb=window.supabase?supabase.createClient(SB_URL,SB_KEY):null;const $=id=>document.getElementById(id);
 const Q=new URLSearchParams(location.search),DEMO=!!Q.get('demo');let EV=null,ITEMS=[],seen=new Set(),queue=[],cur=0,slots=[$('stage')],signedAt=0,photosShown=0,newUntil={};
 function theme(t){t=t||{};let g=t.gt&&gtGet(t.gt);if(!g){g={id:'studio',bg:t.bg||'#f3f6fc',ink:t.tx||'#0b1533',ac:t.ac||'#f2c14e',prim:t.qr||'#011953',fh:GT[0].fh,gf:GT[0].gf,hero:'center',r:24,pat:'none'}}gtApplyTo(document.documentElement,g);gtFont(g);gtFx(g)}
 function drawQR(url){const q=makeQR(url,2),n=q.getModuleCount(),c=$('qc'),x=c.getContext('2d');const s=c.width/(n+2);x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);let qc=getComputedStyle(document.documentElement).getPropertyValue('--prim').trim()||'#011953';if(/^#[0-9a-f]{6}$/i.test(qc)&&gtLum(qc)>.4)qc=gtLum(EV.theme&&EV.theme.gt&&gtGet(EV.theme.gt)?gtGet(EV.theme.gt).bg:'#ffffff')<.45?(gtGet(EV.theme.gt).bg):'#111111';else if(!/^#/.test(qc))qc='#111111';x.fillStyle=qc;
