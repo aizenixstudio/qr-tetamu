@@ -1837,7 +1837,7 @@ async function loadEvents(){const {data,error}=await sb.from('events').select('*
 document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>{loadEvents();show('vHome')});
 $('newEv').onclick=()=>openEdit(null);
 $('aVo').addEventListener('click',e=>{if(!curPlan().voice){e.preventDefault();if(!cur)return toast('Simpan majlis dulu, kemudian naik taraf pakej');upgrade('seri')}});
-function ptab(k){document.querySelector('.pvs').style.display=k==='g'?'none':'';document.querySelectorAll('#ptabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===k));document.querySelectorAll('.ppan').forEach(p=>p.classList.toggle('hide',p.dataset.p!==k));if($('d2').checked){const want=k==='d'?'front':'back';if(side!==want){side=want;syncTwo();loadPh().then(redrawNow)}}}
+function ptab(k){document.querySelectorAll('#ptabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===k));document.querySelectorAll('.ppan').forEach(p=>p.classList.toggle('hide',p.dataset.p!==k));if($('d2').checked){const want=k==='d'?'front':'back';if(side!==want){side=want;syncTwo();loadPh().then(redrawNow)}}}
 document.querySelectorAll('#ptabs button').forEach(b=>b.onclick=()=>{ptab(b.dataset.t);const e=$('ptabs');window.scrollTo({top:Math.max(0,e.getBoundingClientRect().top+scrollY-($('qrc').parentNode.offsetHeight)-8),behavior:'smooth'})});
 function tabEdit(n){$('p1').classList.toggle('hide',n!==1);$('p2').classList.toggle('hide',n!==2);$('eT1').classList.toggle('on',n===1);$('eT2').classList.toggle('on',n===2);if(n===2){ptab('g');buildFrames();redrawNow();buildGT()}}
 $('eT1').onclick=()=>tabEdit(1);$('eT2').onclick=()=>{if(!$('eTitle').value.trim())return toast('Isi nama majlis dulu');tabEdit(2)};$('next2').onclick=()=>$('eT2').onclick();
