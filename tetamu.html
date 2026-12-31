@@ -338,7 +338,7 @@ function demoItems(){const n=['Sofea','Amir','Mak Su','Kak Long','Hakim','Aina']
  for(let i=0;i<6;i++)a.push({id:'p'+i,kind:'photo',guest_name:n[i],message:cap[i],url:P[i],likes:[9,2,5,1,3,0][i],featured:i<3,created_at:new Date(Date.now()-(i+1)*36e5*5).toISOString()});
  a.push({id:'w1',kind:'text',guest_name:'Mak Ngah',message:'Semoga berbahagia hingga ke Jannah. Aamiin.',likes:4,created_at:new Date(Date.now()-9e6).toISOString()},{id:'w2',kind:'text',guest_name:'Kawan Sekolah',message:'Akhirnya! Tahniah, jaga satu sama lain.',likes:1,created_at:new Date(Date.now()-3e7).toISOString()});return a}
 async function loadGal(){if(EV.id==='demo'){GAL=demoItems();return}
- const {data,error}=await sb.from('uploads').select('id,kind,guest_name,message,file_path,likes,featured,created_at').eq('event_id',EV.id).eq('approved',true).order('created_at',{ascending:false}).limit(300);if(error){toast('Gagal memuatkan galeri');return}
+ const {data,error}=await sb.rpc('get_gallery',{p_event:EV.id});if(error){toast('Gagal memuatkan galeri');return}
  GAL=data||[];const u=await signAll(GAL.filter(x=>x.file_path).map(x=>x.file_path));GAL.forEach(x=>{x.url=u[x.file_path]||''})}
 async function openGal(){show('vGal');if(!gLoaded||Date.now()-gLoaded>3e4){$('gBody').innerHTML='<div class="gempty">Memuatkan…</div>';await loadGal();gLoaded=Date.now()}renderGal()}
 function liked(i){return LK.includes(i.id)}
@@ -389,7 +389,7 @@ async function init(){
  const slug=new URLSearchParams(location.search).get('e')||(new URLSearchParams(location.search).get('demo')?'demo':null);if(!slug)return show('bad');
  const _q=new URLSearchParams(location.search);let data,error;
  if(_q.get('demo')){data={id:'demo',slug:'demo',title:_q.get('t')||'Aiman & Sofea',event_date:'2026-10-14',allow_photo:true,allow_text:true,allow_voice:true,plan:'permata',require_approval:true,theme:{gt:_q.get('gt')||'studio',bg:'#fff',qr:'#011953',ac:'#f2c14e',tx:'#0b1533',frame:'klasik'}};const dm=document.createElement('div');dm.className='demo';dm.textContent='MOD CONTOH - tiada apa disimpan';document.body.appendChild(dm)}
- else{const r=await sb.from('events').select('*').eq('slug',slug).maybeSingle();data=r.data;error=r.error}
+ else{const r=await sb.rpc('get_event',{p_slug:slug});data=r.data;error=r.error}
  if(error||!data)return show('bad');EV=data;if(window.EZ)EZ.def((EV.theme||{}).lang);if(EV.id!=='demo'&&isClosed(EV)){$('bad').innerHTML='<h2 style="font-family:Georgia,serif;font-weight:400;font-style:italic">'+EV.title.replace(/</g,'&lt;')+'</h2>Album ini telah ditutup.<br>Terima kasih kerana berkongsi kenangan!';return show('bad')}document.title=EV.title;applyTheme(EV.theme);
  $('ttl').textContent=EV.title;$('mn').textContent=gtInit(EV.title);setupCover();if(EV.event_date)$('dt').textContent=new Date(EV.event_date+'T00:00:00').toLocaleDateString((window.EZ&&EZ.lang==='en'?'en-GB':'ms-MY'),{day:'numeric',month:'long',year:'numeric'}).toUpperCase();
  const ph=EV.allow_photo;['bCam','bStrip','bPick'].forEach(i=>$(i).classList.toggle('hide',!ph));$('bText').classList.toggle('hide',!EV.allow_text);$('bVid').classList.toggle('hide',!(EV.allow_photo&&xlim(EV,'v')>0));$('bVoice').classList.toggle('hide',!(EV.allow_voice&&planOf(EV).voice));
