@@ -25,8 +25,9 @@ const RM=s=>'RM'+(s/100).toFixed(2);
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)}
 $('fl').innerHTML=['dibayar','dicetak','dihantar','menunggu','semua'].map(k=>'<button data-k="'+k+'">'+(STL[k]||'Semua')+'</button>').join('');
 $('fl').onclick=e=>{const k=e.target.dataset.k;if(!k)return;flt=k;draw()};
-async function load(){const {data,error}=await sb.from('print_orders').select('*').order('created_at',{ascending:false}).limit(300);if(error){toast('Gagal muat: '+error.message);return}rows=data||[];draw()}
-function draw(){document.querySelectorAll('#fl button').forEach(b=>b.classList.toggle('on',b.dataset.k===flt));
+let seen=0;async function load(){const {data,error}=await sb.from('print_orders').select('*').order('created_at',{ascending:false}).limit(300);if(error){toast('Gagal muat: '+error.message);return}rows=data||[];const nw=rows.filter(o=>o.status==='dibayar').length;document.title=(nw?'('+nw+') ':'')+'Admin EIZARA';if(nw>seen&&seen>=0&&window._ld){toast('Pesanan baru masuk!');try{navigator.vibrate&&navigator.vibrate(200)}catch(_){}}seen=nw;window._ld=1;draw()}
+setInterval(()=>{if(!$('ap').classList.contains('hide'))load()},60000);
+function draw(){const nb=rows.filter(o=>o.status==='dibayar').length;const b0=document.querySelector('#fl button[data-k=dibayar]');if(b0)b0.textContent='Dibayar'+(nb?' ('+nb+')':'');document.querySelectorAll('#fl button').forEach(b=>b.classList.toggle('on',b.dataset.k===flt));
  const L=rows.filter(o=>flt==='semua'||o.status===flt);
  $('ls').innerHTML=L.length?L.map(o=>{const ph=String(o.phone||'').replace(/\D/g,'').replace(/^0/,'60'),addr=o.rcv_name+'\n'+o.phone+'\n'+o.addr+'\n'+o.postcode+' '+o.city+'\n'+o.state;
   return '<div class="o" data-id="'+o.id+'"><div class="r"><h3>'+esc(KN[o.kind]||o.kind)+' &times; '+o.qty+'</h3><span class="st '+o.status+'">'+esc(STL[o.status]||o.status)+'</span></div>'
