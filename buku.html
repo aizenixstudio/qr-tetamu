@@ -10,12 +10,12 @@ body:before{content:"";position:fixed;inset:0;background:radial-gradient(1px 1px
 #book{position:relative;width:var(--pw);height:var(--ph);transform-style:preserve-3d;transition:transform .9s cubic-bezier(.4,.1,.2,1)}
 .two #book.closed{transform:translateX(calc(var(--pw) * -.5))}.two #book.end{transform:translateX(calc(var(--pw) * .5))}
 .two #book{width:calc(var(--pw)*2);}.two #book .lf{left:50%;width:50%}
-.lf{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.45,.05,.25,1),opacity .4s}
-.lf.fl{transform:rotateY(-180deg)}.one .lf.fl{opacity:0;transition:transform 1s cubic-bezier(.45,.05,.25,1),opacity .3s .75s}
+.lf{position:absolute;left:0;top:0;width:100%;height:100%;transform:translateZ(var(--z,0px));will-change:transform;transform-origin:left center;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.45,.05,.25,1),opacity .4s}
+.lf.fl{transform:translateZ(var(--z,0px)) rotateY(-180deg)}.one .lf.fl{opacity:0;transition:transform 1s cubic-bezier(.45,.05,.25,1),opacity .3s .75s}
 .fc{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:var(--paper);border-radius:2px 8px 8px 2px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
 .fc.b{transform:rotateY(180deg);border-radius:8px 2px 2px 8px}
 .fc:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(0,0,0,.04) 7%,transparent 16%)}.fc.b:after{background:linear-gradient(270deg,rgba(0,0,0,.22),rgba(0,0,0,.04) 7%,transparent 16%)}
-.fc:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;background:repeating-linear-gradient(0deg,rgba(120,90,30,.018) 0 2px,transparent 2px 4px);mix-blend-mode:multiply}
+.fc:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;background:repeating-linear-gradient(0deg,rgba(120,90,30,.018) 0 2px,transparent 2px 4px)}
 .pg{position:absolute;inset:0;padding:9% 9% 10%;display:flex;flex-direction:column}
 .pn{position:absolute;bottom:3.4%;left:0;right:0;text-align:center;font-size:calc(var(--pw)*.034);letter-spacing:.3em;color:var(--mut);font-weight:600}
 .pg .fr{position:absolute;inset:3.5%;border:1px solid rgba(217,180,90,.55);pointer-events:none}.pg .fr:after{content:"";position:absolute;inset:4px;border:1px solid rgba(217,180,90,.25)}
@@ -74,9 +74,20 @@ const PLANS={
   f:['500 gambar tetamu','Ucapan teks dan suara','6 tema halaman','6 bingkai kad QR','Muat turun semua (ZIP)']},
  mahligai:{n:'Mahligai',price:59,photos:2000,videos:50,themes:'all',frames:'all',voice:true,wall:true,zip:true,pdf:true,brand:true,open:30,tag:'Majlis sederhana',
   f:['2,000 gambar dan 50 video','Semua 36 tema dan 27 bingkai','Papan hidup (skrin dewan)','Cetak kad meja dan poster (PDF)','Semua dalam Seri']},
- permata:{n:'Permata',price:99,book:true,photos:5000,videos:150,themes:'all',frames:'all',voice:true,wall:true,zip:true,pdf:true,brand:false,open:60,tag:'Majlis besar',
+ permata:{n:'Permata',price:149,book:true,photos:5000,videos:150,themes:'all',frames:'all',voice:true,wall:true,zip:true,pdf:true,brand:false,open:60,tag:'Majlis besar',
   f:['Digital book elegan (selak halaman)','5,000 gambar dan 150 video','Tanpa jenama EIZARA','Sokongan keutamaan','Semua dalam Mahligai']}
 };
+/* Tempah cetak & pos (selaras dengan pay/toyyib.ts, ubah di kedua-dua tempat) */
+const PRINT={
+ tent:{n:'Kad berdiri (lipat)',d:'Dua muka, lipat jadi berdiri di meja',min:10,max:500,g:8,tiers:[[10,2.8],[30,2.3],[60,1.9],[100,1.6]]},
+ a6:{n:'Kad A6',d:'Dua muka, untuk standee akrilik',min:10,max:500,g:4,tiers:[[10,2.2],[30,1.8],[60,1.5],[100,1.2]]},
+ tri:{n:'Trifold meja',d:'Lipat tiga, siap potong dan skor',min:10,max:300,g:16,tiers:[[10,3.5],[30,3],[60,2.6],[100,2.2]]},
+ a4:{n:'Poster A4',d:'Untuk pintu masuk atau meja pendaftaran',min:1,max:50,g:12,tiers:[[1,6],[5,5],[10,4.5],[20,4]]},
+ a2:{n:'Poster A2',d:'Poster besar, dihantar dalam tiub',min:1,max:20,g:50,tiers:[[1,28],[3,25],[5,22]]}
+};
+function printUnit(k,q){const t=PRINT[k].tiers;let u=t[0][1];for(const m of t)if(q>=m[0])u=m[1];return u}
+function printPostage(k,q,state){const g=PRINT[k].g*q+150,east=/sabah|sarawak|labuan/i.test(state||'');for(const b of [[500,7,12],[1000,9,16],[2000,12,22],[3000,15,28]])if(g<=b[0])return east?b[2]:b[1];const x=Math.ceil((g-3000)/1000);return east?28+6*x:15+3*x}
+function printPrice(k,q,state){const it=Math.round(printUnit(k,q)*q*100),po=Math.round(printPostage(k,q,state)*100);return{items:it,post:po,total:it+po,unit:printUnit(k,q)}}
 function planKey(e){const k=e&&e.plan;return PLANS[k]?k:(k==='paid'?'mahligai':'free')}
 function planOf(e){return PLANS[planKey(e)]}
 function planAllows(p,kind,id){const v=p[kind];if(typeof v==='boolean')return v;return v==='all'||(Array.isArray(v)&&v.indexOf(id)>=0)}
@@ -140,10 +151,10 @@ function render(){const pages=build();const bk=$('book');bk.innerHTML='';LEAVES=
  if(ONE){pages.forEach((p,i)=>{const lf=document.createElement('div');lf.className='lf';lf.innerHTML='<div class="fc f'+(p.cv?' cvr':'')+'">'+p.h+'</div><div class="fc b"></div>';bk.appendChild(lf);LEAVES.push(lf)})}
  else{for(let i=0;i<pages.length;i+=2){const lf=document.createElement('div');lf.className='lf';const a=pages[i],b=pages[i+1];lf.innerHTML='<div class="fc f'+(a.cv?' cvr':'')+'">'+a.h+'</div><div class="fc b'+(b&&b.cv?' cvr':'')+'">'+(b?b.h:'')+'</div>';bk.appendChild(lf);LEAVES.push(lf)}}
  window.__pages=pages;cur=0;upd(true)}
-function upd(){const n=LEAVES.length;LEAVES.forEach((lf,k)=>{const fl=k<cur;lf.classList.toggle('fl',fl);lf.style.zIndex=fl?k:n-k});const bk=$('book');if(!ONE){bk.classList.toggle('closed',cur===0);bk.classList.toggle('end',cur===n)}
+function upd(){const n=LEAVES.length;LEAVES.forEach((lf,k)=>{const fl=k<cur;lf.classList.toggle('fl',fl);lf.style.zIndex=fl?k:n-k;lf.style.setProperty('--z',((fl?k:n-k)*1.2)+'px')});const bk=$('book');if(!ONE){bk.classList.toggle('closed',cur===0);bk.classList.toggle('end',cur===n)}
  $('bp').disabled=cur===0;$('bn').disabled=cur>=n-(ONE?1:0)&&ONE||cur>=n&&!ONE;
  let t='';if(ONE){t=cur>=3&&cur<n-1?(TR().pg+' '+(cur-1)):''}else{t=cur>=2&&cur<n?(TR().pg+' '+(cur*2-2)+'–'+(cur*2-1)):''}$('pi').textContent=t}
-function go(d){const n=LEAVES.length;const nc=Math.max(0,Math.min(ONE?n-1:n,cur+d));if(nc===cur)return;const a=Math.min(cur,nc),b=Math.max(cur,nc);for(let k=a;k<b;k++)LEAVES[k].style.zIndex=n+5;cur=nc;const bk=$('book');if(!ONE){bk.classList.toggle('closed',cur===0);bk.classList.toggle('end',cur===n)}LEAVES.forEach((lf,k)=>lf.classList.toggle('fl',k<cur));setTimeout(()=>upd(),1000);$('bp').disabled=cur===0;$('bn').disabled=(ONE?cur>=n-1:cur>=n)}
+function go(d){const n=LEAVES.length;const nc=Math.max(0,Math.min(ONE?n-1:n,cur+d));if(nc===cur)return;const a=Math.min(cur,nc),b=Math.max(cur,nc);for(let k=a;k<b;k++){LEAVES[k].style.zIndex=n+5;LEAVES[k].style.setProperty('--z',((n+5)*1.2)+'px')}cur=nc;const bk=$('book');if(!ONE){bk.classList.toggle('closed',cur===0);bk.classList.toggle('end',cur===n)}LEAVES.forEach((lf,k)=>lf.classList.toggle('fl',k<cur));setTimeout(()=>upd(),1000);$('bp').disabled=cur===0;$('bn').disabled=(ONE?cur>=n-1:cur>=n)}
 $('bn').onclick=()=>go(1);$('bp').onclick=()=>go(-1);$('nvr').onclick=()=>go(1);$('nvl').onclick=()=>go(-1);
 addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')go(1);if(e.key==='ArrowLeft')go(-1)});
 let sx=null;addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)go(dx<0?1:-1);sx=null});
