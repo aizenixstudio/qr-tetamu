@@ -70,12 +70,12 @@ const PLAN_ORDER=['free','seri','mahligai','permata'];
 const PLANS={
  free:{n:'Percuma',price:0,photos:20,videos:0,themes:['studio','ros','langit'],frames:['klasik','jalur','minimal'],voice:false,wall:false,zip:false,pdf:false,brand:true,open:7,tag:'Cuba dulu',
   f:['20 gambar tetamu','Ucapan teks','3 tema halaman','3 bingkai kad QR','Muat turun kad (gambar)']},
- seri:{n:'Seri',price:39,photos:500,videos:0,themes:['studio','ros','krim','langit','sage','mono'],frames:['klasik','jalur','minimal','polaroid','bintang','bunga'],voice:true,wall:false,zip:true,pdf:false,brand:true,open:14,tag:'Majlis kecil',
-  f:['500 gambar tetamu','Ucapan teks dan suara','6 tema halaman','6 bingkai kad QR','Muat turun semua (ZIP)']},
- mahligai:{n:'Mahligai',price:59,photos:2000,videos:50,themes:'all',frames:'all',voice:true,wall:true,zip:true,pdf:true,brand:true,open:30,tag:'Majlis sederhana',
-  f:['2,000 gambar dan 50 video','Semua 36 tema dan 27 bingkai','Papan hidup (skrin dewan)','Cetak kad meja dan poster (PDF)','Semua dalam Seri']},
- permata:{n:'Permata',price:149,book:true,photos:5000,videos:150,themes:'all',frames:'all',voice:true,wall:true,zip:true,pdf:true,brand:false,open:60,tag:'Majlis besar',
-  f:['Digital book elegan (selak halaman)','5,000 gambar dan 150 video','Tanpa jenama EIZARA','Sokongan keutamaan','Semua dalam Mahligai']}
+ seri:{n:'Seri',price:39,photos:800,videos:10,themes:['studio','ros','krim','langit','sage','mono','peach','lavender','terracotta','sakura'],frames:['klasik','jalur','minimal','polaroid','bintang','bunga','modern','blob','sakura','daun'],voice:true,wall:false,zip:true,pdf:false,brand:true,open:30,tag:'Majlis kecil',
+  f:['800 gambar dan 10 video tetamu','Ucapan teks dan suara','10 tema halaman','10 bingkai kad QR','Album dibuka 1 bulan','Muat turun semua (ZIP)']},
+ mahligai:{n:'Mahligai',price:79,photos:2000,videos:50,themes:['studio','ros','krim','zamrud','songket','malam','langit','sage','lavender','terracotta','mono','peach','pixel','pixelcinta','sakura','boho','batik','galaksi','burgundy','pantai','ivori','hutan','ungu','laut','mint','retro','mentari','neonmalam','pastelkr'],frames:['klasik','jalur','songket','bunga','gerbang','polaroid','minimal','bintang','deco','modern','gelap','blob','pixel','geometri','sakura','daun','tiket','neon','ombak','mawar','cincin'],voice:true,wall:true,zip:true,pdf:true,brand:true,open:60,tag:'Majlis sederhana',
+  f:['2,000 gambar dan 50 video','29 tema dan 21 bingkai kad','Papan hidup skrin dewan (4 design)','Cetak kad meja dan poster (PDF)','Album dibuka 2 bulan','Semua dalam Seri']},
+ permata:{n:'Permata',price:149,book:true,photos:5000,videos:150,themes:'all',frames:'all',voice:true,wall:true,zip:true,pdf:true,brand:false,open:90,tag:'Paling lengkap',
+  f:['Digital book album elegan (selak halaman)','11 tema dan 9 bingkai premium (bunga, emas, diraja)','13 design papan hidup termasuk 9 mewah','5,000 gambar dan 150 video','Album dibuka 3 bulan','Tanpa jenama EIZARA dan sokongan keutamaan','Semua dalam Mahligai']}
 };
 /* Tempah cetak & pos (selaras dengan pay/toyyib.ts, ubah di kedua-dua tempat) */
 const PRINT={
@@ -93,19 +93,21 @@ function planOf(e){return PLANS[planKey(e)]}
 function planAllows(p,kind,id){const v=p[kind];if(typeof v==='boolean')return v;return v==='all'||(Array.isArray(v)&&v.indexOf(id)>=0)}
 function planNeed(kind,id){return PLAN_ORDER.find(k=>planAllows(PLANS[k],kind,id))}
 const PLAN_ROWS=[
- ['Gambar dalam album',['20','500','2,000','5,000']],
- ['Video daripada tetamu (maksimum 30 saat)',[false,false,'50','150']],
- ['Album dibuka selepas majlis',['7 hari','14 hari','1 bulan','2 bulan']],
- ['Papan hidup di skrin besar',[false,false,true,true]],
+ ['Gambar dalam album',['20','800','2,000','5,000']],
+ ['Video daripada tetamu (maksimum 30 saat)',[false,'10','50','150']],
+ ['Album dibuka selepas majlis',['7 hari','1 bulan','2 bulan','3 bulan']],
+ ['Papan hidup di skrin besar',[false,false,'4 design','13 design']],
+ ['Pautan papan hidup untuk pihak dewan',[false,false,true,true]],
  ['Ucapan teks',[true,true,true,true]],
  ['Ucapan suara',[false,true,true,true]],
  ['Photobooth dan bingkai kamera',[true,true,true,true]],
- ['Tema halaman tetamu',['3','6','36','36']],
- ['Templat kad QR (bingkai)',['3','6','27','27']],
+ ['Tema halaman tetamu',['3','10','29','40']],
+ ['Templat kad QR (bingkai)',['3','10','21','30']],
+ ['Tema dan bingkai premium (bunga, emas, diraja, mewah)',[false,false,false,'11 + 9']],
  ['Cetak kad meja dan poster (PDF)',[false,false,true,true]],
  ['Muat turun seluruh album (ZIP)',[false,true,true,true]],
  ['Tambah gambar atau video bila-bila masa',[false,true,true,true]],
- ['Majlis kedua dan seterusnya (nikah, sanding, tandang)',[false,'RM19','RM35','RM59']],
+ ['Majlis kedua dan seterusnya (nikah, sanding, tandang)',[false,'RM19','RM39','RM69']],
  ['Digital book album (selak halaman)',[false,false,false,true]],
  ['Tanpa jenama EIZARA',[false,false,false,true]],
  ['Sokongan keutamaan',[false,false,false,true]]
