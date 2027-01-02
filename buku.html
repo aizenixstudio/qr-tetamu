@@ -79,15 +79,15 @@ const PLANS={
 };
 /* Tempah cetak & pos (selaras dengan pay/toyyib.ts, ubah di kedua-dua tempat) */
 const PRINT={
- tent:{n:'Kad berdiri (lipat)',d:'Dua muka, lipat jadi berdiri di meja',min:10,max:500,g:8,tiers:[[10,2.8],[30,2.3],[60,1.9],[100,1.6]]},
- a6:{n:'Kad A6',d:'Dua muka, untuk standee akrilik',min:10,max:500,g:4,tiers:[[10,2.2],[30,1.8],[60,1.5],[100,1.2]]},
- tri:{n:'Trifold meja',d:'Lipat tiga, siap potong dan skor',min:10,max:300,g:16,tiers:[[10,3.5],[30,3],[60,2.6],[100,2.2]]},
- a4:{n:'Poster A4',d:'Untuk pintu masuk atau meja pendaftaran',min:1,max:50,g:12,tiers:[[1,6],[5,5],[10,4.5],[20,4]]},
- a2:{n:'Poster A2',d:'Poster besar, dihantar dalam tiub',min:1,max:20,g:50,tiers:[[1,28],[3,25],[5,22]]}
+ tent:{n:'Kad berdiri (lipat)',d:'Dua muka, lipat jadi berdiri di meja',min:25,max:500,g:8,bulk:{q:25,rm:35,ex:1},tiers:[[25,1.4]]},
+ a6:{n:'Kad A6',d:'Dua muka, untuk standee akrilik',min:25,max:500,g:4,bulk:{q:25,rm:35,ex:1},tiers:[[25,1.4]]},
+ tri:{n:'Trifold meja',d:'Lipat tiga, siap potong dan skor',min:25,max:300,g:16,bulk:{q:25,rm:35,ex:1},tiers:[[25,1.4]]},
+ a4:{n:'Poster A4',d:'Untuk pintu masuk atau meja pendaftaran',min:1,max:50,g:12,tiers:[[1,6],[5,5],[10,4.5],[20,4]]}
 };
-function printUnit(k,q){const t=PRINT[k].tiers;let u=t[0][1];for(const m of t)if(q>=m[0])u=m[1];return u}
+function printItems(k,q){const B=PRINT[k].bulk;if(B)return Math.round((B.rm+Math.max(0,q-B.q)*B.ex)*100);return Math.round(printUnit(k,q)*q*100)}
+function printUnit(k,q){const B=PRINT[k].bulk;if(B)return (B.rm+Math.max(0,q-B.q)*B.ex)/q;const t=PRINT[k].tiers;let u=t[0][1];for(const m of t)if(q>=m[0])u=m[1];return u}
 function printPostage(k,q,state){const g=PRINT[k].g*q+150,east=/sabah|sarawak|labuan/i.test(state||'');for(const b of [[500,7,12],[1000,9,16],[2000,12,22],[3000,15,28]])if(g<=b[0])return east?b[2]:b[1];const x=Math.ceil((g-3000)/1000);return east?28+6*x:15+3*x}
-function printPrice(k,q,state){const it=Math.round(printUnit(k,q)*q*100),po=Math.round(printPostage(k,q,state)*100);return{items:it,post:po,total:it+po,unit:printUnit(k,q)}}
+function printPrice(k,q,state){const it=printItems(k,q),po=Math.round(printPostage(k,q,state)*100);return{items:it,post:po,total:it+po,unit:printUnit(k,q)}}
 function planKey(e){const k=e&&e.plan;return PLANS[k]?k:(k==='paid'?'mahligai':'free')}
 function planOf(e){return PLANS[planKey(e)]}
 function planAllows(p,kind,id){const v=p[kind];if(typeof v==='boolean')return v;return v==='all'||(Array.isArray(v)&&v.indexOf(id)>=0)}
